@@ -138,6 +138,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:researcher,adm
         Route::post('/peserta/{participant}/kata-sandi', [Admin\ParticipantController::class, 'resetPassword'])->name('participants.password');
         Route::patch('/peserta/{participant}/status', [Admin\ParticipantController::class, 'updateStatus'])->name('participants.status');
         Route::patch('/peserta/{participant}/kode', [Admin\ParticipantController::class, 'updateCode'])->name('participants.code');
+        Route::post('/peserta/hapus', [Admin\ParticipantController::class, 'reviewBulkDelete'])->name('participants.bulk-review');
+        Route::delete('/peserta/hapus', [Admin\ParticipantController::class, 'bulkDestroy'])->name('participants.bulk-destroy');
         Route::delete('/peserta/{participant}', [Admin\ParticipantController::class, 'destroy'])->name('participants.destroy');
 
         Route::put('/jadwal', [Admin\ScheduleController::class, 'update'])->name('schedule.update');

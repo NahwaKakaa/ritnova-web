@@ -76,11 +76,20 @@
         <p class="text-sm muted sm:ml-auto sm:self-center"><span class="font-semibold text-ink num">{{ $participants->count() }}</span> peserta</p>
     </form>
 
+    @if ($canManage)
+        <form method="POST" action="{{ route('admin.participants.bulk-review') }}" id="bulk-delete" class="mb-3 flex flex-wrap items-center gap-3" data-bulk-select>
+            @csrf
+            <p class="text-sm muted"><span class="font-semibold text-ink num" data-bulk-count>0</span> peserta dipilih</p>
+            <button class="btn btn-sm bg-rose text-rose-deep hover:brightness-95 disabled:opacity-40" data-bulk-submit disabled><x-icon name="x" class="h-4 w-4" />Hapus terpilih</button>
+        </form>
+    @endif
+
     <div class="card overflow-hidden p-0">
         <div class="overflow-x-auto">
             <table class="data-table" id="participants-table">
                 <thead>
                     <tr>
+                        @if ($canManage)<th class="w-10"><input type="checkbox" class="h-4 w-4 accent-primary" data-bulk-all aria-label="Pilih semua peserta yang tampil"></th>@endif
                         <th>Kode</th><th>Kelompok</th><th>Consent</th><th>Persiapan</th>
                         @foreach ($phases as $ph)<th class="text-center">{{ $ph }}</th>@endforeach
                         <th>Sesi</th><th class="text-right">Diary valid</th><th>Login terakhir</th><th>Status</th><th><span class="sr-only">Aksi</span></th>
@@ -89,6 +98,7 @@
                 <tbody>
                     @forelse ($participants as $u)
                         <tr>
+                            @if ($canManage)<td><input type="checkbox" name="ids[]" value="{{ $u->id }}" form="bulk-delete" class="h-4 w-4 accent-primary" data-bulk-item aria-label="Pilih {{ $u->username }}"></td>@endif
                             <td><a href="{{ route('admin.participants.show', $u) }}" class="font-semibold text-brand hover:underline">{{ $u->username }}</a></td>
                             <td data-group-cell>
                                 @if ($u->study_group)
@@ -115,7 +125,7 @@
                             <td class="text-right"><a href="{{ route('admin.participants.show', $u) }}" class="btn-ghost btn-sm whitespace-nowrap"><x-icon name="pencil" class="h-4 w-4" />Kelola</a></td>
                         </tr>
                     @empty
-                        <tr><td colspan="13" class="py-12 text-center muted">Tidak ada peserta yang cocok dengan filter ini.</td></tr>
+                        <tr><td colspan="14" class="py-12 text-center muted">Tidak ada peserta yang cocok dengan filter ini.</td></tr>
                     @endforelse
                 </tbody>
             </table>

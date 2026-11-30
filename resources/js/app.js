@@ -352,6 +352,21 @@ document.querySelectorAll('[data-celebrate]').forEach((overlay) => {
         apply();
     });
 
+    // Hapus massal peserta: hitung yang dicentang, "pilih semua" hanya untuk baris yang tampil.
+    document.querySelectorAll('[data-bulk-select]').forEach((form) => {
+        const items = () => [...document.querySelectorAll('[data-bulk-item]')];
+        const all = document.querySelector('[data-bulk-all]');
+        const sync = () => {
+            const n = items().filter((i) => i.checked).length;
+            form.querySelector('[data-bulk-count]').textContent = n;
+            form.querySelector('[data-bulk-submit]').disabled = n === 0;
+            if (all) { all.checked = n > 0 && n === items().length; all.indeterminate = n > 0 && n < items().length; }
+        };
+        all?.addEventListener('change', () => { items().forEach((i) => { i.checked = all.checked; }); sync(); });
+        items().forEach((i) => i.addEventListener('change', sync));
+        sync();
+    });
+
     // Konfirmasi aksi penting (form dengan data-confirm) memakai dialog RITNOVA, bukan confirm() browser.
     // Atribut: data-confirm (pesan), data-confirm-title, data-confirm-ok (label tombol), data-confirm-tone="danger".
     const dialog = document.querySelector('[data-confirm-dialog]');

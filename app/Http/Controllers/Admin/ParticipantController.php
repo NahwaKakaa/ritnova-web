@@ -12,6 +12,7 @@ use App\Support\AdminCohort;
 use App\Support\TempPassword;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -272,10 +273,74 @@ class ParticipantController extends Controller
             return back()->withErrors(['delete' => $participant->username.' sudah punya data penelitian ('.implode(', ', array_keys($data)).'), jadi tidak dihapus. Catat sebagai mengundurkan diri bila tidak melanjutkan.']);
         }
         $code = $participant->username;
-        DB::table('sessions')->where('user_id', $participant->id)->delete();
         AuditLog::record('participant_deleted', $participant, ['username' => $code, 'study_group' => $participant->study_group], null);
-        $participant->delete();
+        $this->purge($participant);
 
         return redirect()->route('admin.participants.index')->with('status', "Peserta {$code} dihapus.");
+    }
+
+    /** Langkah 1 hapus massal: tinjau akun terpilih beserta data penelitiannya sebelum dikonfirmasi. */
+    public function reviewBulkDelete(Request $request): View|RedirectResponse
+    {
+        $participants = $this->selected($request);
+        if ($participants->isEmpty()) {
+            return redirect()->route('admin.participants.index')->withErrors(['delete' => 'Pilih minimal satu peserta untuk dihapus.']);
+        }
+
+        return view('admin.participants.bulk-delete', [
+            'participants' => $participants,
+            'data' => $participants->mapWithKeys(fn (User $u) => [$u->id => $this->researchData($u)]),
+        ]);
+    }
+
+    /**
+     * Langkah 2: cadangan database dulu, lalu hapus permanen akun terpilih beserta seluruh datanya.
+     * Hanya untuk akun uji atau salah impor; peserta asli yang berhenti dicatat mengundurkan diri.
+     */
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        // Halaman tinjauan hanya bisa dibuka lewat POST, jadi kegagalan dikembalikan ke daftar peserta.
+        if ($request->input('confirm') !== 'HAPUS') {
+            return redirect()->route('admin.participants.index')->withErrors(['delete' => 'Penghapusan dibatalkan: ketik HAPUS (huruf besar) untuk mengonfirmasi.']);
+        }
+        $participants = $this->selected($request);
+        if ($participants->isEmpty()) {
+            return redirect()->route('admin.participants.index')->withErrors(['delete' => 'Tidak ada peserta yang dipilih.']);
+        }
+
+        if (Artisan::call('ritnova:backup') !== 0) {
+            return redirect()->route('admin.participants.index')->withErrors(['delete' => 'Cadangan database gagal dibuat, jadi tidak ada yang dihapus.']);
+        }
+        $backup = trim(Artisan::output());
+
+        $codes = $participants->pluck('username')->all();
+        $withData = $participants->filter(fn (User $u) => $this->researchData($u) !== [])->pluck('username')->all();
+        DB::transaction(function () use ($participants) {
+            $participants->each(fn (User $u) => $this->purge($u));
+        });
+        AuditLog::record('participants_bulk_deleted', null, null, [
+            'usernames' => $codes, 'with_research_data' => $withData, 'backup' => $backup,
+        ]);
+
+        return redirect()->route('admin.participants.index')
+            ->with('status', count($codes).' peserta dihapus: '.implode(', ', $codes).'. Cadangan sebelum penghapusan tersimpan di server.');
+    }
+
+    /** @return \Illuminate\Support\Collection<int, User> */
+    private function selected(Request $request)
+    {
+        $ids = $request->validate([
+            'ids' => ['required', 'array', 'max:500'],
+            'ids.*' => ['integer'],
+        ], ['ids.required' => 'Pilih minimal satu peserta untuk dihapus.'])['ids'];
+
+        return User::whereIn('id', $ids)->where('role', User::ROLE_PARTICIPANT)->orderBy('username')->get();
+    }
+
+    private function purge(User $participant): void
+    {
+        DB::table('sessions')->where('user_id', $participant->id)->delete();
+        $participant->notifications()->delete();
+        $participant->delete();
     }
 }

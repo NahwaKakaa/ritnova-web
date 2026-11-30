@@ -103,3 +103,9 @@ Menunggu peneliti: butir SSE dan rMEQ, ketentuan malam valid SJL, tanggal final,
 - Butir dari Lampiran 07 (5 butir baku, pilihan tunggal, nilai pilihan = kunci skor) disimpan di `database/instruments/rmeq.php`. Kode `RMEQ`, fase T0 saja.
 - Skor total = jumlah kelima butir (4–25). Kategori deskriptif (4–11 Malam, 12–17 Antara, 18–25 Pagi) dihitung peneliti dari skor di ekspor.
 - Pasang dengan `php artisan ritnova:instrument database/instruments/rmeq.php`.
+
+## Hapus massal peserta (30 Nov 2026)
+
+- Admin bisa mencentang peserta di "Peserta & kelompok" lalu "Hapus terpilih". Halaman tinjauan menampilkan data yang ikut terhapus; konfirmasi dengan mengetik HAPUS.
+- Database dicadangkan otomatis (`ritnova:backup`) sebelum penghapusan; tercatat di audit log (`participants_bulk_deleted`).
+- Dipakai untuk akun uji. Peserta asli yang berhenti tetap dicatat mengundurkan diri.
