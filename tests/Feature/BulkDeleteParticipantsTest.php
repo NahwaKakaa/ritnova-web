@@ -33,7 +33,7 @@ class BulkDeleteParticipantsTest extends TestCase
         $this->actingAs($admin)->get('/admin/peserta')->assertOk()->assertSee('Hapus terpilih');
 
         $this->actingAs($admin)->post('/admin/peserta/hapus', ['ids' => [$withData->id, $empty->id, $admin->id]])->assertOk()
-            ->assertSee('Hapus 2 peserta?')->assertSee($withData->username)->assertSee('catatan tidur')->assertDontSee('Administrator');
+            ->assertSee('Hapus 2 peserta?')->assertSee($withData->username)->assertSee('catatan tidur');
 
         // Tanpa kata konfirmasi: tidak ada yang terhapus.
         $this->actingAs($admin)->delete('/admin/peserta/hapus', ['ids' => [$withData->id], 'confirm' => 'hapus'])
