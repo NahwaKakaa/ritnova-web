@@ -50,6 +50,17 @@ class ExportController extends Controller
             'age_at_enrollment' => 'Usia (tahun penuh) saat profil dasar diisi',
             'residence' => 'rumah_ortu / kost / apartemen / lainnya',
         ]],
+        'article_reads' => ['Akses artikel pembanding', 'Satu baris per peserta per artikel edukasi standar yang pernah dibuka (kelompok pembanding).', [
+            'participant_code' => 'Kode penelitian',
+            'week' => 'Minggu artikel (1–4)',
+            'version_opened' => 'Versi artikel saat pertama dibuka',
+            'first_opened_at' => 'Waktu pertama dibuka',
+            'last_opened_at' => 'Waktu terakhir dibuka',
+            'open_count' => 'Berapa kali dibuka',
+            'active_seconds' => 'Durasi halaman aktif dibaca (detik)',
+            'completed_at' => 'Waktu menekan "Tandai Sudah Dibaca" (kosong = belum)',
+            'completed_version' => 'Versi artikel saat ditandai dibaca',
+        ]],
         'screening' => ['Skrining kelayakan', 'Jawaban skrining Lampiran 02 dan penanda untuk petugas. Tanpa nama, tanggal lahir, atau nomor WhatsApp.', [
             'participant_code' => 'Kode penelitian',
             'class_group' => 'Kelas A / B / C',
@@ -238,6 +249,9 @@ class ExportController extends Controller
             'sjl_results' => SjlResult::whereIn('user_id', $ids)->orderBy('user_id')->orderBy('period_end')->lazy()
                 ->map(fn ($r) => [$users[$r->user_id]->username, $users[$r->user_id]->study_group, $r->phase, $r->period_start->toDateString(), $r->period_end->toDateString(),
                     $r->valid_workdays, $r->valid_free_days, $r->msw_hours, $r->msf_hours, $r->sjl_minutes, $r->algorithm_version, $this->ts($r->computed_at)]),
+            'article_reads' => \App\Models\ArticleRead::with('article:id,week')->whereIn('user_id', $ids)->orderBy('user_id')->lazy()
+                ->map(fn ($r) => [$users[$r->user_id]->username, $r->article?->week, $r->version_opened, $this->ts($r->first_opened_at), $this->ts($r->last_opened_at),
+                    $r->open_count, $r->active_seconds, $this->ts($r->completed_at), $r->completed_version]),
             'screening' => EligibilityScreening::with('user.profile:id,user_id,class_group')->whereIn('user_id', $ids)->orderBy('user_id')->lazy()
                 ->map(fn ($r) => [$users[$r->user_id]->username, $r->user->profile?->class_group,
                     ...array_map(fn ($n) => $r->answers[$n] ?? '', range(1, 8)),

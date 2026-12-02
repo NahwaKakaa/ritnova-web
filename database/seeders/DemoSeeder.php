@@ -71,6 +71,21 @@ class DemoSeeder extends Seeder
             }
         }
 
+        // Artikel pembanding: isi contoh minggu 1 (pratinjau saja) dan log baca beberapa peserta pembanding.
+        $article = \App\Models\ComparisonArticle::where('week', 1)->first();
+        if ($article && ! $article->isReady()) {
+            $article->update(['body' => "Isi contoh untuk pratinjau tampilan. Teks asli diisi tim peneliti.\n\n## Subjudul contoh\n\nParagraf kedua sebagai contoh teks panjang yang nyaman dibaca.\n\n- Butir pertama\n- Butir kedua"]);
+        }
+        if ($article) {
+            foreach (['RV-002' => true, 'RV-004' => false] as $code => $finished) {
+                \App\Models\ArticleRead::updateOrCreate(['user_id' => $users[$code]->id, 'comparison_article_id' => $article->id], [
+                    'version_opened' => $article->version, 'first_opened_at' => now()->subDays(2), 'last_opened_at' => now()->subDays(2)->addMinutes(9),
+                    'open_count' => 1, 'active_seconds' => $finished ? 512 : 95,
+                    'completed_at' => $finished ? now()->subDays(2)->addMinutes(9) : null, 'completed_version' => $finished ? $article->version : null,
+                ]);
+            }
+        }
+
         // RV-003: profil sudah diisi, skrining belum (untuk tampilan langkah skrining).
         $users['RV-003']->forceFill(['reminder_time' => '20:00'])->save();
         $users['RV-003']->profile()->updateOrCreate([], ['birth_place' => 'Gowa', 'birth_date' => '2007-08-17', 'sex' => 'P', 'class_group' => 'B', 'residence' => 'kost', 'whatsapp' => '081200000003']);

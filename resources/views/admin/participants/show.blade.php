@@ -138,6 +138,33 @@
         </div>
     </section>
 
+    @if ($education->isNotEmpty())
+        <section class="card mb-6 overflow-hidden p-0" aria-label="Edukasi standar">
+            <div class="flex items-center justify-between gap-3 px-5 pt-5 pb-3">
+                <h2 class="font-bold">Edukasi kesehatan tidur standar</h2>
+                <a href="{{ route('admin.articles.reads') }}" class="btn-ghost btn-sm">Semua keterbacaan</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="data-table">
+                    <thead><tr><th>Artikel</th><th>Rilis</th><th>Pertama dibuka</th><th class="text-right">Durasi</th><th>Selesai</th><th>Versi</th></tr></thead>
+                    <tbody>
+                        @foreach ($education as $row)
+                            @php($r = $row['read'])
+                            <tr>
+                                <td>Minggu {{ $row['article']->week }}: {{ $row['article']->title }}</td>
+                                <td class="whitespace-nowrap num">{{ $row['release_at']?->translatedFormat('j M, H.i') ?? '—' }}</td>
+                                <td class="whitespace-nowrap num">{{ $r?->first_opened_at->translatedFormat('j M, H.i') ?? '—' }}</td>
+                                <td class="text-right num">{{ $r?->durationLabel() ?? '—' }}</td>
+                                <td class="whitespace-nowrap num">{{ $r?->completed_at?->translatedFormat('j M, H.i') ?? '—' }}</td>
+                                <td class="num">{{ $r ? 'v'.($r->completed_version ?? $r->version_opened) : '—' }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    @endif
+
     <div class="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
         <div class="space-y-6">
             {{-- Sesi --}}

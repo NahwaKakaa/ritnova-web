@@ -41,7 +41,7 @@ class AccountController extends Controller
     /** Layar 17 — bantuan & privasi. */
     public function help(): View
     {
-        return view('participant.help');
+        return view('participant.help', ['info' => \App\Models\SiteSetting::current()]);
     }
 
     public function profile(Request $request): View

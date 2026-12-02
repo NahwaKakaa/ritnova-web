@@ -47,6 +47,16 @@ class User extends Authenticatable
         return in_array($this->role, [self::ROLE_RESEARCHER, self::ROLE_ADMIN], true);
     }
 
+    public function isComparison(): bool
+    {
+        return $this->study_group === self::GROUP_COMPARISON;
+    }
+
+    public function articleReads(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ArticleRead::class);
+    }
+
     public function isIntervention(): bool
     {
         return $this->study_group === self::GROUP_INTERVENTION;

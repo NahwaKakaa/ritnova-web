@@ -98,6 +98,9 @@
             <div class="bg-surface p-5"><dt class="mb-1 text-sm muted">Sesi selesai</dt><dd class="text-[28px] font-bold num">{{ $completedCount }}<span class="text-base font-medium text-ink/40">/12</span></dd></div>
         @endif
         <div class="bg-surface p-5"><dt class="mb-1 text-sm muted">Diary lengkap</dt><dd class="text-[28px] font-bold num">{{ $validNights }}<span class="text-base font-medium text-ink/40"> malam</span></dd></div>
+        @if ($user->isComparison())
+            <div class="bg-surface p-5"><dt class="mb-1 text-sm muted">Artikel dibaca</dt><dd class="text-[28px] font-bold num">{{ $education->filter(fn ($r) => $r['read']?->completed_at)->count() }}<span class="text-base font-medium text-ink/40">/{{ $education->count() }}</span></dd></div>
+        @endif
         @if ($user->isIntervention())
             <div class="bg-surface p-5"><dt class="mb-1 text-sm muted">Target aktif</dt><dd class="text-[28px] font-bold num">{{ $activeGoal ? 1 : 0 }}</dd></div>
         @endif
@@ -141,6 +144,46 @@
                     </p>
                 @endforelse
             </section>
+        @endif
+
+        @if (! $user->isIntervention())
+            <div class="space-y-6">
+                @if ($user->isComparison())
+                    <section class="card p-0">
+                        <div class="flex items-center justify-between gap-3 px-5 pt-5 pb-3">
+                            <h2 class="text-lg font-bold">Edukasi Kesehatan Tidur</h2>
+                            <a href="{{ route('education.index') }}" class="btn-ghost btn-sm shrink-0 whitespace-nowrap">Semua artikel</a>
+                        </div>
+                        @foreach ($education as $row)
+                            @php($a = $row['article'])
+                            <a href="{{ $row['released'] ? route('education.show', $a) : route('education.index') }}" class="flex items-center gap-4 border-t border-ink/5 px-5 py-4 hover:bg-canvas">
+                                <span @class(['flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold num', 'bg-primary text-white' => $row['read']?->completed_at, 'bg-lavender text-brand' => ! $row['read']?->completed_at])>
+                                    @if ($row['read']?->completed_at)<x-icon name="check" class="h-4 w-4" />@else{{ $a->week }}@endif
+                                </span>
+                                <span class="min-w-0 flex-1">
+                                    <span @class(['block truncate font-semibold', 'text-ink/45' => ! $row['released']])>{{ $a->title }}</span>
+                                    <span class="text-sm muted">{{ $row['released'] ? 'Minggu '.$a->week : ($row['release_at'] ? 'Terbit '.$row['release_at']->translatedFormat('D, j M') : 'Belum dijadwalkan') }}</span>
+                                </span>
+                            </a>
+                        @endforeach
+                    </section>
+                @endif
+
+                <section class="card">
+                    <h2 class="mb-4 font-bold">Informasi penelitian</h2>
+                    <dl class="mb-4 grid grid-cols-2 gap-3 text-sm">
+                        <div><dt class="muted">Kode peserta</dt><dd class="font-semibold num">{{ $user->username }}</dd></div>
+                        <div><dt class="muted">Kelas</dt><dd class="font-semibold">{{ $user->profile?->class_group ?? '—' }}</dd></div>
+                    </dl>
+                    @if ($studyInfo['study_title'] ?? null)<p class="font-semibold">{{ $studyInfo['study_title'] }}</p>@endif
+                    @if ($studyInfo['study_summary'] ?? null)
+                        <p class="mt-1 text-sm whitespace-pre-line text-ink/70">{{ $studyInfo['study_summary'] }}</p>
+                    @else
+                        <p class="text-sm text-ink/70">Penelitian kesehatan tidur mahasiswa baru. Ikuti jadwal pengukuran dan isi catatan tidur setiap pagi.</p>
+                    @endif
+                    <a href="{{ route('help') }}" class="btn-ghost btn-sm mt-3 -ml-3.5">Bantuan dan informasi</a>
+                </section>
+            </div>
         @endif
 
         <div class="space-y-6">

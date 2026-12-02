@@ -9,10 +9,14 @@
     $primary = array_values(array_filter([
         ['route' => 'dashboard', 'active' => 'dashboard', 'label' => 'Beranda', 'short' => 'Beranda', 'icon' => 'home'],
         $intervention ? ['route' => 'learning.index', 'active' => 'learning.*', 'label' => 'Belajar', 'short' => 'Belajar', 'icon' => 'book'] : null,
-        ['route' => 'diary.index', 'active' => 'diary.*', 'label' => 'Sleep Tracker', 'short' => 'Tracker', 'icon' => 'moon'],
+        $user->isComparison() ? ['route' => 'education.index', 'active' => 'education.*', 'label' => 'Edukasi Tidur', 'short' => 'Edukasi', 'icon' => 'book'] : null,
+        $intervention
+            ? ['route' => 'diary.index', 'active' => 'diary.*', 'label' => 'Sleep Tracker', 'short' => 'Tracker', 'icon' => 'moon']
+            : ['route' => 'diary.index', 'active' => 'diary.*', 'label' => 'Catatan Tidur', 'short' => 'Catatan', 'icon' => 'moon'],
         $intervention ? ['route' => 'sjl', 'active' => 'sjl*', 'label' => 'SJL Check', 'short' => 'SJL', 'icon' => 'clock'] : null,
         $intervention ? ['route' => 'progress', 'active' => 'progress', 'label' => 'Progres', 'short' => null, 'icon' => 'chart'] : null,
         $intervention ? null : ['route' => 'assessments.index', 'active' => 'assessments.*', 'label' => 'Pengukuran', 'short' => 'Ukur', 'icon' => 'clipboard'],
+        $intervention ? null : ['route' => 'help', 'active' => 'help', 'label' => 'Bantuan', 'short' => null, 'icon' => 'help'],
     ]));
 @endphp
 

@@ -17,13 +17,13 @@ const plans = [
         target: '/target', refleksi: '/refleksi', pengukuran: '/pengukuran', 'kuesioner-sse': '/pengukuran/M2/SSE-SJL', menu: '/menu', notifikasi: '/notifikasi',
         pengingat: '/pengingat', profil: '/profil', bantuan: '/bantuan',
     } },
-    { user: 'RV-002', pages: { 'pembanding-dashboard': '/beranda' } },
+    { user: 'RV-002', pages: { 'pembanding-dashboard': '/beranda', 'pembanding-edukasi': '/edukasi', 'pembanding-artikel': '/edukasi/1', 'pembanding-catatan': '/catatan-tidur', 'pembanding-bantuan': '/bantuan' } },
     { user: 'RV-003', pages: { onboarding: '/persiapan' } },
     { user: 'RV-021', pages: { 'onboarding-profil': '/persiapan' } },
     { user: 'RV-004', pages: { consent: '/persetujuan' } },
     // Panel peneliti
     { user: 'admin', password: process.env.ADMIN_PASSWORD ?? 'ganti-password-ini', pages: {
-        'admin-ringkasan': '/admin', 'admin-peserta': '/admin/peserta', 'admin-peserta-detail': '@peserta:RV-001', 'admin-skrining': '/admin/skrining',
+        'admin-ringkasan': '/admin', 'admin-peserta': '/admin/peserta', 'admin-peserta-detail': '@peserta:RV-001', 'admin-skrining': '/admin/skrining', 'admin-artikel': '/admin/artikel', 'admin-keterbacaan': '/admin/artikel/keterbacaan',
         'admin-paparan': '/admin/paparan', 'admin-pengukuran': '/admin/pengukuran', 'admin-kualitas': '/admin/kualitas-diary',
         'admin-konten': '/admin/konten', 'admin-konten-edit': '/admin/konten/4', 'admin-jadwal': '/admin/jadwal',
         'admin-ekspor': '/admin/ekspor', 'admin-instrumen': '/admin/instrumen', 'admin-instrumen-baru': '/admin/instrumen/baru', 'admin-persetujuan': '/admin/persetujuan', 'admin-persetujuan-baru': '/admin/persetujuan/baru', 'admin-audit': '/admin/audit', 'admin-akses': '/admin/akses',

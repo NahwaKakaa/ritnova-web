@@ -115,6 +115,7 @@ class ParticipantController extends Controller
             'sjl' => $participant->sjlResults()->orderBy('period_end')->get(),
             'assessments' => $participant->assessmentResponses()->with('instrument:id,code,name')->orderBy('phase')->get(),
             'goals' => $participant->goals()->orderBy('week')->get(),
+            'education' => $participant->isComparison() ? \App\Services\ComparisonEducation::forUser($participant) : collect(),
             'reflections' => $participant->weeklyReflections()->orderBy('week')->get(),
             'logs' => $logs,
             'credentials' => session('credentials'),

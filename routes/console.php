@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Schedule;
 
 // Notifikasi web saat sesi dirilis (Senin/Rabu/Jumat 19.00 WITA).
 Schedule::command('ritnova:notify-releases')->everyMinute()->withoutOverlapping();
+// Notifikasi web saat artikel edukasi kelompok pembanding terbit (Senin 19.00 WITA).
+Schedule::command('ritnova:notify-articles')->everyMinute()->withoutOverlapping();
 
 // Proses antrean tanpa worker permanen (shared hosting tidak mengizinkan proses abadi).
 Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->withoutOverlapping();

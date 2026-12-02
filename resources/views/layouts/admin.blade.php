@@ -13,10 +13,12 @@
         ],
         'Pengaturan studi' => [
             ['admin.content.index', 'Konten sesi', 'book', 'admin.content.*'],
+            ['admin.articles.index', 'Artikel pembanding', 'book', 'admin.articles.*'],
             ['admin.instruments.index', 'Instrumen T0–T2', 'clipboard', 'admin.instruments.*'],
             ['admin.consent.index', 'Dokumen persetujuan', 'shield', 'admin.consent.*'],
             ['admin.schedule.index', 'Jadwal rilis', 'calendar', 'admin.schedule.*'],
             ['admin.faq.index', 'FAQ landing page', 'help', 'admin.faq.*'],
+            ['admin.settings.index', 'Info & kontak peserta', 'help', 'admin.settings.*'],
         ],
         'Data' => [
             ['admin.export.index', 'Ekspor dataset', 'database', 'admin.export.*'],

@@ -44,6 +44,11 @@ class DiaryController extends Controller
                 return $missing ? ['day' => $day, 'diary' => $diary, 'missing' => $missing] : null;
             })->filter()->values();
 
+        // Kelompok pembanding: diary hanya alat pengumpulan data, jadi riwayat netral tanpa grafik/interpretasi.
+        if (! $request->user()->isIntervention()) {
+            return view('participant.diary.history', compact('diaries', 'issues'));
+        }
+
         return view('participant.diary.index', compact('diaries', 'week', 'issues'));
     }
 

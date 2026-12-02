@@ -109,3 +109,14 @@ Menunggu peneliti: butir SSE dan rMEQ, ketentuan malam valid SJL, tanggal final,
 - Admin bisa mencentang peserta di "Peserta & kelompok" lalu "Hapus terpilih". Halaman tinjauan menampilkan data yang ikut terhapus; konfirmasi dengan mengetik HAPUS.
 - Database dicadangkan otomatis (`ritnova:backup`) sebelum penghapusan; tercatat di audit log (`participants_bulk_deleted`).
 - Dipakai untuk akun uji. Peserta asli yang berhenti tetap dicatat mengundurkan diri.
+
+## Dashboard kelompok pembanding (2 Des 2026)
+
+Sesuai spesifikasi peneliti (30 Nov 2026), di luar daftar fitur awal.
+
+- Menu pembanding: Beranda, Edukasi Tidur, Catatan Tidur, Pengukuran, Bantuan, Profil (lewat tombol akun).
+- Edukasi kesehatan tidur standar: 4 artikel (`comparison_articles`), rilis Senin minggu ke-n pukul 19.00 WITA (bisa diubah admin per kohort), tombol "Tandai Sudah Dibaca". Log akses di `article_reads`: pertama/terakhir dibuka, jumlah buka, durasi halaman aktif (ping tiap 15 detik, maks 30 detik per ping), waktu selesai, versi. Hanya `group:comparison`.
+- Isi artikel diisi peneliti di admin ("Artikel pembanding"); setiap perubahan judul/isi menaikkan versi dan menyimpan salinan di `comparison_article_versions`. Pemantauan di "Keterbacaan". Dataset ekspor `article_reads`.
+- Catatan tidur pembanding: riwayat netral (tabel) tanpa grafik, SJL, atau interpretasi.
+- Beranda pembanding: kartu artikel dan "Informasi penelitian". Bantuan dan Informasi: panduan singkat + kontak dari menu admin "Info & kontak peserta" (`site_settings`).
+- Notifikasi web saat artikel terbit: `ritnova:notify-articles` (scheduler tiap menit).

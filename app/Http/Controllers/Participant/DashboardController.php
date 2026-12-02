@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Participant;
 
 use App\Http\Controllers\Controller;
+use App\Models\SiteSetting;
+use App\Services\ComparisonEducation;
 use App\Services\LearningPath;
 use App\Services\ParticipantStatus;
 use Illuminate\Http\Request;
@@ -51,11 +53,16 @@ class DashboardController extends Controller
             ? "Kamu sudah menyelesaikan {$diaryProgress['done']} dari {$diaryProgress['target']} catatan tidur {$diaryPhase}."
             : 'Isi setiap pagi untuk tidur semalam. Kurang dari satu menit.';
 
+        // Kelompok pembanding: artikel edukasi standar yang sudah terbit tapi belum ditandai dibaca.
+        $education = $user->isComparison() ? ComparisonEducation::forUser($user) : collect();
+        $nextArticle = $education->first(fn ($row) => $row['released'] && $row['article']->isReady() && ! $row['read']?->completed_at);
+
         // Daftar tugas hari ini, urut prioritas.
         $tasks = collect([
             (! $user->onboarded_at || ! $user->profile || ! $user->screening) ? ['label' => 'Selesaikan persiapan awal', 'route' => route('onboarding'), 'cta' => 'Lanjutkan persiapan', 'hint' => 'Beberapa langkah singkat sebelum program dimulai.'] : null,
             $needsDiary ? ['label' => 'Jangan lupa catat tidur semalam, ya!', 'route' => route('diary.create'), 'cta' => 'Catat sekarang', 'hint' => $diaryHint] : null,
             $phaseTask ? [...$phaseTask, 'route' => route('assessments.index'), 'cta' => 'Isi kuesioner'] : null,
+            $nextArticle ? ['label' => 'Artikel minggu '.$nextArticle['article']->week.' sudah terbit', 'route' => route('education.show', $nextArticle['article']), 'cta' => 'Baca artikel', 'hint' => $nextArticle['article']->title.', '.$nextArticle['article']->read_estimate.' membaca.'] : null,
             $nextSession ? ['label' => 'Lanjutkan Sesi '.str_pad($nextSession['session']->number, 2, '0', STR_PAD_LEFT), 'route' => route('learning.show', $nextSession['session']), 'cta' => 'Mulai sesi', 'hint' => $nextSession['session']->title.', sekitar '.($nextSession['session']->estimated_minutes ?? 8).' menit.'] : null,
         ])->filter()->values();
 
@@ -78,6 +85,8 @@ class DashboardController extends Controller
             'diaryProgress' => $diaryProgress,
             'diaryPhase' => $diaryPhase,
             'baselineDone' => $baselineDone,
+            'education' => $education,
+            'studyInfo' => $user->isIntervention() ? null : SiteSetting::current(),
             'waitingGroup' => $waitingGroup,
             'allDone' => $allDone,
             'notifications' => $user->unreadNotifications()->latest()->take(3)->get(),

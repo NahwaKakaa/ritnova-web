@@ -62,6 +62,14 @@ Route::middleware(['auth', 'role:participant'])->group(function () {
         Route::put('/profil/kata-sandi', [Participant\AccountController::class, 'updatePassword'])->name('profile.password');
         Route::post('/persetujuan/tarik', [Participant\ConsentController::class, 'withdraw'])->name('consent.withdraw');
 
+        // Edukasi kesehatan tidur standar: hanya kelompok pembanding.
+        Route::middleware('group:comparison')->group(function () {
+            Route::get('/edukasi', [Participant\EducationController::class, 'index'])->name('education.index');
+            Route::get('/edukasi/{article:week}', [Participant\EducationController::class, 'show'])->name('education.show')->whereNumber('article');
+            Route::post('/edukasi/{article:week}/aktif', [Participant\EducationController::class, 'heartbeat'])->name('education.heartbeat')->whereNumber('article')->middleware('throttle:20,1');
+            Route::post('/edukasi/{article:week}/selesai', [Participant\EducationController::class, 'complete'])->name('education.complete')->whereNumber('article');
+        });
+
         // Konten intervensi: hanya kelompok intervensi.
         Route::middleware('group:intervention')->group(function () {
             // Layar 06, 07, 19, 20.
@@ -109,6 +117,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:researcher,adm
 
     Route::get('/jadwal', [Admin\ScheduleController::class, 'index'])->name('schedule.index');
 
+    Route::get('/artikel', [Admin\ArticleController::class, 'index'])->name('articles.index');
+    Route::get('/artikel/keterbacaan', [Admin\ArticleController::class, 'reads'])->name('articles.reads');
+    Route::get('/artikel/{article}', [Admin\ArticleController::class, 'edit'])->name('articles.edit')->whereNumber('article');
+    Route::put('/artikel/{article}', [Admin\ArticleController::class, 'update'])->name('articles.update')->whereNumber('article');
+
+    Route::get('/info-kontak', [Admin\SiteSettingController::class, 'index'])->name('settings.index');
+    Route::put('/info-kontak', [Admin\SiteSettingController::class, 'update'])->name('settings.update');
+
     Route::get('/instrumen', [Admin\InstrumentController::class, 'index'])->name('instruments.index');
     Route::get('/instrumen/baru', [Admin\InstrumentController::class, 'create'])->name('instruments.create');
     Route::post('/instrumen', [Admin\InstrumentController::class, 'store'])->name('instruments.store');
@@ -143,6 +159,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:researcher,adm
         Route::delete('/peserta/{participant}', [Admin\ParticipantController::class, 'destroy'])->name('participants.destroy');
 
         Route::put('/jadwal', [Admin\ScheduleController::class, 'update'])->name('schedule.update');
+        Route::put('/artikel-jadwal', [Admin\ArticleController::class, 'updateSchedule'])->name('articles.schedule');
         Route::post('/jadwal/standar', [Admin\ScheduleController::class, 'regenerate'])->name('schedule.regenerate');
         Route::put('/pengukuran/jendela', [Admin\MeasurementController::class, 'updateWindows'])->name('measurements.windows');
         Route::post('/pengukuran/jendela/standar', [Admin\MeasurementController::class, 'defaultWindows'])->name('measurements.windows.defaults');

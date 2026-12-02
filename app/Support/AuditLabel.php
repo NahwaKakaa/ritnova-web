@@ -24,6 +24,7 @@ final class AuditLabel
         'password_reset' => 'Kata sandi dibuat ulang',
         'schedule_regenerated' => 'Jadwal standar dibuat ulang',
         'windows_defaulted' => 'Jendela pengukuran diisi jadwal standar',
+        'article_schedule_updated' => 'Jadwal rilis artikel pembanding diubah',
         'participants_bulk_deleted' => 'Peserta dihapus massal',
         'instrument_installed' => 'Instrumen dipasang dari berkas data',
         'quiz_updated' => 'Butir cek pemahaman diubah',
