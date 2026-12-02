@@ -22,7 +22,7 @@
             ['notifications.index', 'bell', 'Notifikasi', 'Pengingat di website'],
             ['reminders.edit', 'clock', 'Pengaturan pengingat', 'Kanal dan jam pengingat'],
             ['profile', 'user', 'Profil dan keamanan', 'Kata sandi dan penarikan diri'],
-            ['help', 'help', 'Bantuan dan privasi', 'FAQ, panduan, kontak tim'],
+            ['help', 'help', 'Bantuan dan Informasi', 'FAQ, panduan, kontak tim'],
         ],
     ];
 @endphp

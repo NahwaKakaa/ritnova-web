@@ -29,6 +29,7 @@
                 <span class="min-w-0 flex-1">
                     <span class="block text-sm muted">Minggu {{ $a->week }}</span>
                     <span @class(['block font-semibold', 'text-ink/50' => ! $row['released']])>{{ $a->title }}</span>
+                    <span class="{{ $class }} mt-1 sm:hidden">{{ $label }}</span>
                     <span class="block text-sm muted">
                         @if ($row['released'])
                             {{ $a->read_estimate }} membaca
@@ -39,7 +40,7 @@
                         @endif
                     </span>
                 </span>
-                <span class="{{ $class }} shrink-0">{{ $label }}</span>
+                <span class="{{ $class }} hidden shrink-0 sm:inline-flex">{{ $label }}</span>
             @if ($row['released'])</a>@else</div>@endif
         @endforeach
     </div>

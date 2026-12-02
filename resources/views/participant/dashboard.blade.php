@@ -93,7 +93,7 @@
     @endforeach
 
     {{-- Ringkasan --}}
-    <dl class="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-ink/5 ring-1 ring-ink/5 md:grid-cols-4">
+    <dl @class(["mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-ink/5 ring-1 ring-ink/5", "md:grid-cols-4" => $user->isIntervention(), "md:grid-cols-3" => ! $user->isIntervention()])>
         @if ($user->isIntervention())
             <div class="bg-surface p-5"><dt class="mb-1 text-sm muted">Sesi selesai</dt><dd class="text-[28px] font-bold num">{{ $completedCount }}<span class="text-base font-medium text-ink/40">/12</span></dd></div>
         @endif
@@ -104,7 +104,7 @@
         @if ($user->isIntervention())
             <div class="bg-surface p-5"><dt class="mb-1 text-sm muted">Target aktif</dt><dd class="text-[28px] font-bold num">{{ $activeGoal ? 1 : 0 }}</dd></div>
         @endif
-        <div class="bg-surface p-5">
+        <div @class(["bg-surface p-5", "col-span-2 md:col-span-1" => ! $user->isIntervention()])>
             <dt class="mb-2 text-sm muted">Pengukuran</dt>
             <dd class="flex gap-1.5">
                 @foreach ($phases as $phase => $state)
