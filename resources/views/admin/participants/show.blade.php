@@ -149,7 +149,9 @@
                     <thead><tr><th>Artikel</th><th>Rilis</th><th>Pertama dibuka</th><th class="text-right">Durasi</th><th>Selesai</th><th>Versi</th></tr></thead>
                     <tbody>
                         @foreach ($education as $row)
-                            @php($r = $row['read'])
+                            @php
+                                $r = $row['read'];
+                            @endphp
                             <tr>
                                 <td>Minggu {{ $row['article']->week }}: {{ $row['article']->title }}</td>
                                 <td class="whitespace-nowrap num">{{ $row['release_at']?->translatedFormat('j M, H.i') ?? '—' }}</td>

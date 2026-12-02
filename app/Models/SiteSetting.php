@@ -2,14 +2,11 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Model;
 
 /** Teks yang diatur admin: info penelitian dan kontak di halaman Bantuan. */
 class SiteSetting extends Model
 {
-    use Auditable;
-
     protected $primaryKey = 'key';
     public $incrementing = false;
     protected $keyType = 'string';

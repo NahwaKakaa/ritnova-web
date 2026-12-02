@@ -155,7 +155,9 @@
                             <a href="{{ route('education.index') }}" class="btn-ghost btn-sm shrink-0 whitespace-nowrap">Semua artikel</a>
                         </div>
                         @foreach ($education as $row)
-                            @php($a = $row['article'])
+                            @php
+                                $a = $row['article'];
+                            @endphp
                             <a href="{{ $row['released'] ? route('education.show', $a) : route('education.index') }}" class="flex items-center gap-4 border-t border-ink/5 px-5 py-4 hover:bg-canvas">
                                 <span @class(['flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold num', 'bg-primary text-white' => $row['read']?->completed_at, 'bg-lavender text-brand' => ! $row['read']?->completed_at])>
                                     @if ($row['read']?->completed_at)<x-icon name="check" class="h-4 w-4" />@else{{ $a->week }}@endif

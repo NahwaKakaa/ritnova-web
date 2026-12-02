@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,9 +28,16 @@ class SiteSettingController extends Controller
             'health_help' => ['nullable', 'string', 'max:1000'],
         ], ['guide_url.url' => 'Tautan panduan harus diawali http:// atau https://.']);
 
+        $old = SiteSetting::current();
+        $new = [];
         foreach (array_keys(SiteSetting::FIELDS) as $key) {
             $value = trim((string) ($data[$key] ?? ''));
-            SiteSetting::updateOrCreate(['key' => $key], ['value' => $value === '' ? null : $value]);
+            $new[$key] = $value === '' ? null : $value;
+            SiteSetting::updateOrCreate(['key' => $key], ['value' => $new[$key]]);
+        }
+        $changed = array_keys(array_diff_assoc(array_map('strval', $new), array_map('strval', $old)));
+        if ($changed) {
+            AuditLog::record('site_settings_updated', null, array_intersect_key($old, array_flip($changed)), array_intersect_key($new, array_flip($changed)));
         }
 
         return back()->with('status', 'Info dan kontak peserta disimpan.');
