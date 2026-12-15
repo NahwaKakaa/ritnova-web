@@ -46,7 +46,7 @@
                 </figure>
 
                 <div>
-                    <div class="space-y-6 text-base leading-[1.75] text-ink/90 sm:text-[18px]">
+                    <div class="space-y-6 text-justify text-base leading-[1.75] text-ink/90 sm:text-[18px]">
                         <p>Ada sesuatu yang menarik dari kehidupan manusia. Semakin akrab kita dengan suatu hal, terkadang semakin jarang kita mempertanyakan maknanya.</p>
 
                         <p>Tidur adalah salah satunya.</p>

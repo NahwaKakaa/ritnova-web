@@ -63,7 +63,7 @@
                         <p class="eyebrow mb-2 uppercase tracking-wider">Who We Are</p>
                         <h2 class="text-3xl leading-tight font-bold sm:text-4xl">Science, technology, and the rhythm of human life.</h2>
                     </div>
-                    <div class="space-y-4 text-base leading-[1.7] text-ink/85 sm:text-[17px]">
+                    <div class="space-y-4 text-justify text-base leading-[1.7] text-ink/85 sm:text-[17px]">
                         <p>RITNOVA merupakan inisiatif kesehatan digital yang berangkat dari ketertarikan terhadap hubungan antara ritme biologis, perilaku manusia, dan dinamika kehidupan sosial.</p>
                         <p>Dikembangkan melalui pendekatan ilmu promosi kesehatan, ilmu perilaku, kesehatan sirkadian, dan teknologi digital, RITNOVA berupaya mendekatkan pemahaman ilmiah mengenai kesehatan tidur dengan kehidupan sehari-hari.</p>
                         <p>Melalui edukasi multimedia, pemantauan mandiri, penetapan sasaran, dan refleksi perilaku, RITNOVA dirancang untuk membantu individu mengenali ritme dirinya, memahami berbagai hambatan, dan mengembangkan kebiasaan tidur yang lebih sehat.</p>
@@ -96,7 +96,7 @@
                             <p class="mt-6 border-t border-white/10 pt-4 text-lg font-semibold italic text-white/90">A New Understanding of Rhythm.</p>
                         </div>
 
-                        <div class="card flex flex-col justify-center space-y-4 p-6 text-base leading-[1.7] text-ink/85 sm:p-8">
+                        <div class="card flex flex-col justify-center space-y-4 p-6 text-justify text-base leading-[1.7] text-ink/85 sm:p-8">
                             <p>Nama RITNOVA merepresentasikan pertemuan antara ritme dan pembaruan.</p>
                             <p><strong>RIT</strong> terinspirasi dari kata <i>rhythm</i>, menggambarkan ritme biologis yang bekerja di dalam diri manusia serta interaksinya dengan kehidupan sehari-hari.</p>
                             <p><strong>NOVA</strong> merepresentasikan kebaruan dan pembaruan, sebuah kesempatan untuk melihat kembali sesuatu yang selama ini dianggap sederhana melalui perspektif ilmu pengetahuan.</p>
@@ -132,7 +132,7 @@
                             </div>
                         </div>
 
-                        <div class="card flex flex-col justify-center space-y-4 p-6 text-base leading-[1.7] text-ink/85 sm:p-8">
+                        <div class="card flex flex-col justify-center space-y-4 p-6 text-justify text-base leading-[1.7] text-ink/85 sm:p-8">
                             <p>Bulan sabit pada simbol RITNOVA merepresentasikan ritme dan waktu beristirahat, sebuah pengingat bahwa kesehatan juga dibentuk oleh bagian kehidupan yang berlangsung ketika kita terlelap.</p>
                             <p>Titik berwarna hangat melambangkan munculnya kesadaran baru: kesempatan untuk memahami kembali kebiasaan yang selama ini terasa biasa. Perpaduan ungu dan aksen hangat menyatukan nuansa ilmiah, ketenangan, serta perhatian terhadap manusia.</p>
                             <p>Bentuk yang sederhana mencerminkan semangat RITNOVA untuk membawa pemahaman ilmiah yang kompleks lebih dekat dengan kehidupan sehari-hari.</p>
@@ -240,7 +240,7 @@
                         </div>
                     </div>
 
-                    <div class="space-y-4 text-base leading-[1.75] text-ink/85 sm:text-[17px]">
+                    <div class="space-y-4 text-justify text-base leading-[1.75] text-ink/85 sm:text-[17px]">
                         <p>Syabil Gema Syuhada merupakan mahasiswa Magister Ilmu Kesehatan Masyarakat di Universitas Hasanuddin dengan latar belakang keilmuan promosi kesehatan.</p>
                         <p>Ketertarikannya berpusat pada perilaku manusia, kesehatan tidur, serta bagaimana ilmu pengetahuan dan teknologi dapat mendukung perubahan dalam kehidupan sehari-hari.</p>
                         <p>Perjalanan penelitiannya mengenai <i>social jetlag</i> bermula sejak pendidikan sarjana di Universitas Muslim Indonesia. Ketertarikan tersebut kemudian berkembang dari eksplorasi media edukasi kesehatan menuju pemahaman yang lebih mendalam mengenai perubahan perilaku dan kesehatan sirkadian.</p>
