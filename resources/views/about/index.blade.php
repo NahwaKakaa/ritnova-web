@@ -23,8 +23,8 @@
             @if ($visible['hero'] ?? true)
                 <div class="relative z-10 max-w-3xl">
                     <span class="mb-5 inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#EBE7FF]">ABOUT RITNOVA</span>
-                    <h1 class="mb-5 text-[40px] leading-[1.05] font-bold sm:text-[56px]">Kenali ritmemu.<br>Selaraskan harimu.</h1>
-                    <p class="mb-8 max-w-xl text-lg leading-relaxed text-white/75">Ilmu pengetahuan untuk memahami ritme kehidupan manusia.</p>
+                    <h1 class="mb-5 text-[40px] leading-[1.05] font-bold sm:text-[56px]">{!! nl2br(e($content['about_hero_title'])) !!}</h1>
+                    <p class="mb-8 max-w-xl text-lg leading-relaxed text-white/75">{{ $content['about_hero_subtitle'] }}</p>
                     <div class="flex flex-wrap items-center gap-3">
                         <a href="#program" class="btn-on-night min-h-11 px-6 py-3 text-[15px]">Mengenal RITNOVA</a>
                         <a href="{{ route('landing') }}" class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-5 py-3 text-[15px] font-semibold text-white/80 ring-1 ring-white/20 transition hover:bg-white/10 hover:text-white">Kembali ke beranda</a>
@@ -61,13 +61,12 @@
                 <div class="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
                     <div>
                         <p class="eyebrow mb-2 uppercase tracking-wider">Who We Are</p>
-                        <h2 class="text-3xl leading-tight font-bold sm:text-4xl">Science, technology, and the rhythm of human life.</h2>
+                        <h2 class="text-3xl leading-tight font-bold sm:text-4xl">{{ $content['about_program_title'] }}</h2>
                     </div>
                     <div class="space-y-4 text-justify text-base leading-[1.7] text-ink/85 sm:text-[17px]">
-                        <p>RITNOVA merupakan inisiatif kesehatan digital yang berangkat dari ketertarikan terhadap hubungan antara ritme biologis, perilaku manusia, dan dinamika kehidupan sosial.</p>
-                        <p>Dikembangkan melalui pendekatan ilmu promosi kesehatan, ilmu perilaku, kesehatan sirkadian, dan teknologi digital, RITNOVA berupaya mendekatkan pemahaman ilmiah mengenai kesehatan tidur dengan kehidupan sehari-hari.</p>
-                        <p>Melalui edukasi multimedia, pemantauan mandiri, penetapan sasaran, dan refleksi perilaku, RITNOVA dirancang untuk membantu individu mengenali ritme dirinya, memahami berbagai hambatan, dan mengembangkan kebiasaan tidur yang lebih sehat.</p>
-                        <p>RITNOVA saat ini dikembangkan dalam konteks penelitian magister ilmu kesehatan masyarakat di Universitas Hasanuddin, dengan fokus pada pengelolaan <i>social jetlag</i> di kalangan mahasiswa.</p>
+                        @foreach ($programParagraphs as $p)
+                            <p>{!! str_replace('social jetlag', '<i>social jetlag</i>', e($p)) !!}</p>
+                        @endforeach
                     </div>
                 </div>
             </section>
@@ -216,8 +215,8 @@
 
                 <div class="grid items-start gap-8 md:grid-cols-[17rem_1fr] md:gap-10">
                     <div class="card overflow-hidden p-4">
-                        @if (! empty($founder['photo']))
-                            <img src="{{ asset($founder['photo']) }}" alt="Potret {{ $founder['name'] ?? 'Syabil Gema Syuhada, S.K.M.' }}" class="aspect-[3/4] w-full rounded-xl bg-white object-cover object-top">
+                        @if (! empty($founder['photoUrl']))
+                            <img src="{{ $founder['photoUrl'] }}" alt="Potret {{ $founder['name'] }}" class="aspect-[3/4] w-full rounded-xl bg-white object-cover object-top">
                         @else
                             <div class="panel-night flex aspect-[3/4] w-full flex-col items-center justify-center rounded-xl p-6 text-center">
                                 <span class="text-4xl font-bold tracking-wider text-[#B6A5FA]">SGS</span>
@@ -225,10 +224,10 @@
                             </div>
                         @endif
                         <div class="mt-4">
-                            <p class="text-[11px] font-semibold tracking-wider text-brand uppercase">{{ $founder['role'] ?? 'Founder & Research Initiator' }}</p>
-                            <h3 class="mt-1 text-lg font-bold">{{ $founder['name'] ?? 'Syabil Gema Syuhada, S.K.M.' }}</h3>
-                            <p class="mt-1.5 text-xs leading-relaxed muted">{{ $founder['focus'] ?? 'Public Health · Behavioral Science · Sleep & Circadian Health' }}</p>
-                            <p class="mt-1 text-xs font-medium text-ink/75">{{ $founder['affiliation'] ?? 'Universitas Hasanuddin, Indonesia' }}</p>
+                            <p class="text-[11px] font-semibold tracking-wider text-brand uppercase">{{ $founder['role'] }}</p>
+                            <h3 class="mt-1 text-lg font-bold">{{ $founder['name'] }}</h3>
+                            <p class="mt-1.5 text-xs leading-relaxed muted">{{ $founder['focus'] }}</p>
+                            <p class="mt-1 text-xs font-medium text-ink/75">{{ $founder['affiliation'] }}</p>
 
                             @if (! empty($founder['links']))
                                 <div class="mt-4 flex flex-wrap gap-2 border-t border-ink/5 pt-3">
@@ -241,15 +240,14 @@
                     </div>
 
                     <div class="space-y-4 text-justify text-base leading-[1.75] text-ink/85 sm:text-[17px]">
-                        <p>Syabil Gema Syuhada merupakan mahasiswa Magister Ilmu Kesehatan Masyarakat di Universitas Hasanuddin dengan latar belakang keilmuan promosi kesehatan.</p>
-                        <p>Ketertarikannya berpusat pada perilaku manusia, kesehatan tidur, serta bagaimana ilmu pengetahuan dan teknologi dapat mendukung perubahan dalam kehidupan sehari-hari.</p>
-                        <p>Perjalanan penelitiannya mengenai <i>social jetlag</i> bermula sejak pendidikan sarjana di Universitas Muslim Indonesia. Ketertarikan tersebut kemudian berkembang dari eksplorasi media edukasi kesehatan menuju pemahaman yang lebih mendalam mengenai perubahan perilaku dan kesehatan sirkadian.</p>
-                        <p>RITNOVA diinisiasi sebagai bagian dari kesinambungan perjalanan ilmiah tersebut, dengan harapan dapat mendekatkan pemahaman tentang kesehatan tidur kepada kehidupan manusia secara lebih personal dan bermakna.</p>
+                        @foreach ($founder['bioParagraphs'] as $p)
+                            <p>{!! str_replace('social jetlag', '<i>social jetlag</i>', e($p)) !!}</p>
+                        @endforeach
 
                         @if ($showAcknowledgements)
-                            <div class="card-quiet mt-6 p-6">
+                            <div class="card-quiet mt-6 p-6 text-left">
                                 <h3 class="mb-2 text-base font-bold">Research &amp; Acknowledgements</h3>
-                                <p class="text-sm leading-relaxed muted">RITNOVA berkembang dalam proses penelitian akademik yang melibatkan penelaahan ilmiah serta dukungan pengembangan teknis. Kontribusi pembimbing, penelaah, dan kolaborator merupakan bagian penting dalam penyempurnaan program.</p>
+                                <p class="text-sm leading-relaxed muted">{{ $content['about_acknowledgements_text'] }}</p>
                             </div>
                         @endif
                     </div>
@@ -263,11 +261,12 @@
                 <div class="panel-night p-8 sm:p-12">
                     <div class="max-w-2xl">
                         <span class="mb-4 inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider text-[#F5B38E] uppercase">Founder’s Note</span>
-                        <h2 class="mb-2 text-3xl leading-tight font-bold sm:text-4xl">The Science of the Overlooked</h2>
-                        <p class="mb-6 text-base italic text-[#B6A5FA]">A personal reflection on why RITNOVA began.</p>
+                        <h2 class="mb-2 text-3xl leading-tight font-bold sm:text-4xl">{{ $content['about_note_title'] }}</h2>
+                        <p class="mb-6 text-base italic text-[#B6A5FA]">{{ $content['about_note_subtitle'] }}</p>
                         <div class="mb-8 space-y-3 text-base leading-relaxed text-white/80">
-                            <p>Ada sesuatu yang menarik dari kehidupan manusia. Semakin akrab kita dengan suatu hal, terkadang semakin jarang kita mempertanyakan maknanya.</p>
-                            <p class="font-medium text-white">Tidur adalah salah satunya.</p>
+                            @foreach ($noteTeaserParagraphs as $i => $p)
+                                <p @class(['font-medium text-white' => $i === 1])>{{ $p }}</p>
+                            @endforeach
                         </div>
                         <a href="{{ route('about.founders-note') }}" class="btn-on-night min-h-11 px-6 py-3 text-[15px]">
                             Baca refleksi lengkap <x-icon name="arrow-right" class="h-4 w-4" />
@@ -281,8 +280,8 @@
         @if ($visible['closing'] ?? true)
             <section id="closing" class="border-t border-ink/5 py-14 text-center md:py-16">
                 <div class="mx-auto max-w-2xl">
-                    <h2 class="mb-4 text-3xl font-bold sm:text-4xl">A New Understanding of Rhythm.</h2>
-                    <p class="mb-4 text-base leading-[1.7] muted">RITNOVA berangkat dari rasa ingin tahu terhadap sesuatu yang selama ini terasa biasa, dengan harapan dapat mendekatkan pemahaman mengenai kesehatan tidur pada kehidupan sehari-hari.</p>
+                    <h2 class="mb-4 text-3xl font-bold sm:text-4xl">{{ $content['about_closing_title'] }}</h2>
+                    <p class="mb-4 text-base leading-[1.7] muted">{{ $content['about_closing_body'] }}</p>
                     <p class="mb-8 text-base font-semibold text-brand">Kenali ritmemu. Selaraskan harimu.</p>
 
                     @if ($contacts['researcher'] || $contacts['technical'])

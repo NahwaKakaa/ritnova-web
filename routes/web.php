@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', LandingController::class)->name('landing');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/about/founders-note', [AboutController::class, 'foundersNote'])->name('about.founders-note');
+Route::get('/about/media/{file}', [AboutController::class, 'media'])->where('file', '[A-Za-z0-9._-]+')->name('about.media');
 
 // Simulator SJL (slider) — tanpa menyimpan data; dipakai di landing & SJL Check.
 Route::post('/sjl/simulasi', \App\Http\Controllers\SjlSimulatorController::class)->middleware('throttle:90,1')->name('sjl.simulate');
@@ -142,6 +143,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:researcher,adm
 
     Route::get('/faq', [Admin\FaqController::class, 'index'])->name('faq.index');
     Route::put('/faq', [Admin\FaqController::class, 'update'])->name('faq.update');
+
+    Route::get('/tentang', [Admin\AboutController::class, 'index'])->name('about.index');
+    Route::put('/tentang', [Admin\AboutController::class, 'update'])->name('about.update');
 
     Route::get('/ekspor', [Admin\ExportController::class, 'index'])->name('export.index');
     Route::get('/ekspor/pengingat', [Admin\ExportController::class, 'reminders'])->name('export.reminders');

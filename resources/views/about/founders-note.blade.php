@@ -1,4 +1,4 @@
-@extends('layouts.base', ['title' => 'Catatan Founder — The Science of the Overlooked'])
+@extends('layouts.base', ['title' => 'Catatan Founder — '.$content['about_note_title']])
 
 @section('body')
     <div class="mx-auto max-w-6xl px-3 pt-3 sm:px-5 sm:pt-5">
@@ -33,51 +33,29 @@
         <article>
             <header class="mb-8 border-b border-ink/10 pb-8">
                 <p class="eyebrow mb-3 tracking-wider uppercase">Founder’s Note</p>
-                <h1 class="mb-3 text-3xl leading-[1.12] font-bold sm:text-4xl">The Science of the Overlooked</h1>
-                <p class="text-lg italic muted">A personal reflection on why RITNOVA began.</p>
+                <h1 class="mb-3 text-3xl leading-[1.12] font-bold sm:text-4xl">{{ $content['about_note_title'] }}</h1>
+                <p class="text-lg italic muted">{{ $content['about_note_subtitle'] }}</p>
             </header>
 
             <div class="grid items-start gap-8 md:grid-cols-[20rem_1fr] lg:grid-cols-[22rem_1fr] lg:gap-12">
-                <figure class="md:sticky md:top-8">
-                    <div class="overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-ink/5 shadow-[var(--shadow-card)]">
-                        <img src="{{ asset('images/syabil-founders-note.jpg') }}" alt="Syabil Gema Syuhada, penggagas RITNOVA" class="w-full object-cover">
-                    </div>
-                    <figcaption class="mt-2.5 text-xs muted">Syabil Gema Syuhada — Founder &amp; Research Initiator of RITNOVA</figcaption>
-                </figure>
+                @if (! empty($notePhotoUrl))
+                    <figure class="md:sticky md:top-8">
+                        <div class="overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-ink/5 shadow-[var(--shadow-card)]">
+                            <img src="{{ $notePhotoUrl }}" alt="{{ $founderName }}, penggagas RITNOVA" class="w-full object-cover">
+                        </div>
+                        <figcaption class="mt-2.5 text-xs muted">{{ preg_replace('/,\s*S\.K\.M\.$/', '', $founderName) }} — Founder &amp; Research Initiator of RITNOVA</figcaption>
+                    </figure>
+                @endif
 
                 <div>
                     <div class="space-y-6 text-justify text-base leading-[1.75] text-ink/90 sm:text-[18px]">
-                        <p>Ada sesuatu yang menarik dari kehidupan manusia. Semakin akrab kita dengan suatu hal, terkadang semakin jarang kita mempertanyakan maknanya.</p>
-
-                        <p>Tidur adalah salah satunya.</p>
-
-                        <p>Selama mempelajari ilmu kesehatan masyarakat, saya banyak belajar tentang bagaimana pilihan makanan, aktivitas fisik, lingkungan, dan berbagai kebiasaan membentuk kesehatan manusia. Kita belajar memahami apa yang perlu dikonsumsi, apa yang perlu dibatasi, dan bagaimana berbagai faktor risiko penyakit dapat dicegah.</p>
-
-                        <p>Namun, perhatian saya perlahan tertuju pada bagian lain dari kehidupan yang terasa begitu alamiah, begitu dekat, tetapi sering kali diterima sebagaimana adanya.</p>
-
-                        <p>Barangkali karena tidur merupakan proses biologis yang berlangsung setiap hari, kita terbiasa menganggapnya sebagai sesuatu yang sudah dipahami. Selama kita dapat tertidur dan kembali terbangun, seolah tidak banyak hal yang perlu dipertanyakan.</p>
-
-                        <p>Semakin saya mempelajarinya, semakin saya menyadari bahwa tidur tidak sesederhana itu.</p>
-
-                        <p>Di dalamnya terdapat ritme biologis yang bekerja tanpa selalu kita sadari, sementara di luar diri kita terdapat kehidupan sosial dengan segala tuntutan waktunya. Keduanya tidak selalu berjalan selaras. Di antara keduanya, terdapat manusia yang berusaha memenuhi tanggung jawab, membangun kebiasaan, dan menyesuaikan diri dengan kehidupan yang terus berubah.</p>
-
-                        <p>Hal tersebut membawa saya pada sebuah pertanyaan: mengapa kita begitu memperhatikan bagaimana manusia menjalani kehidupannya ketika terjaga, tetapi belum tentu memberikan perhatian yang sama terhadap bagaimana tubuhnya menjalani waktu untuk beristirahat?</p>
-
-                        <p>Ketertarikan ini kemudian berkembang melalui perjalanan penelitian saya mengenai kesehatan tidur dan <i>social jetlag</i>. Dari sana, saya mulai memahami bahwa persoalan kesehatan tidur tidak hanya berkaitan dengan proses biologis, tetapi juga dengan perilaku, lingkungan, dan kemampuan seseorang untuk melakukan perubahan di tengah realitas kehidupannya.</p>
-
-                        <p>RITNOVA lahir sebagai bagian dari perjalanan tersebut.</p>
-
-                        <p>Melalui pendekatan ilmu perilaku, kesehatan sirkadian, promosi kesehatan, dan teknologi digital, RITNOVA dikembangkan sebagai sebuah upaya untuk membantu manusia lebih memahami ritme kehidupannya dan membangun perubahan yang dapat dijalani secara berkelanjutan.</p>
-
-                        <p>Saya tidak memulainya karena telah memiliki seluruh jawaban. Justru karena masih banyak hal yang ingin saya pahami.</p>
-
-                        <p>Bagi saya, ilmu pengetahuan tidak selalu harus bermula dari sesuatu yang luar biasa. Terkadang, ia berawal dari keberanian untuk melihat kembali sesuatu yang selama ini dianggap biasa, dengan cara yang sedikit berbeda.</p>
-
-                        <p>Dan mungkin, memahami kehidupan yang lebih sehat dapat dimulai dari memahami kembali bagaimana kita beristirahat.</p>
+                        @foreach ($noteParagraphs as $p)
+                            <p>{!! str_replace('social jetlag', '<i>social jetlag</i>', e($p)) !!}</p>
+                        @endforeach
                     </div>
 
                     <footer class="mt-12 border-t border-ink/10 pt-8">
-                        <p class="text-base font-bold text-ink">Syabil Gema Syuhada</p>
+                        <p class="text-base font-bold text-ink">{{ preg_replace('/,\s*S\.K\.M\.$/', '', $founderName) }}</p>
                         <p class="text-sm italic muted">Founder &amp; Research Initiator of RITNOVA</p>
                     </footer>
 

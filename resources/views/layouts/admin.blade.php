@@ -18,6 +18,7 @@
             ['admin.consent.index', 'Dokumen persetujuan', 'shield', 'admin.consent.*'],
             ['admin.schedule.index', 'Jadwal rilis', 'calendar', 'admin.schedule.*'],
             ['admin.faq.index', 'FAQ landing page', 'help', 'admin.faq.*'],
+            ['admin.about.index', 'Halaman Tentang', 'user', 'admin.about.*'],
             ['admin.settings.index', 'Info & kontak peserta', 'help', 'admin.settings.*'],
         ],
         'Data' => [

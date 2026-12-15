@@ -3,26 +3,43 @@
 namespace App\Http\Controllers;
 
 use App\Models\SiteSetting;
+use App\Support\AboutContent;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
-/** Halaman publik Tentang RITNOVA dan Catatan Founder sesuai TOR v1.0. */
+/** Halaman publik Tentang RITNOVA, Catatan Founder, dan media foto yang diunggah admin. */
 class AboutController extends Controller
 {
     public function index(): View
     {
-        $visible = $this->visibleSections();
-        $founder = config('ritnova.about.founder', []);
-        $links = collect($founder['links'] ?? [])
-            ->filter(fn (?string $url) => $url !== null && trim($url) !== '')
-            ->all();
+        $content = AboutContent::current();
+        $visible = AboutContent::visibleSections($content);
+
+        $links = collect([
+            'LinkedIn' => $content['about_founder_linkedin'] ?? '',
+            'Google Scholar' => $content['about_founder_scholar'] ?? '',
+            'ResearchGate' => $content['about_founder_researchgate'] ?? '',
+        ])->filter(fn (string $url) => trim($url) !== '')->all();
 
         $settings = SiteSetting::current();
 
         return view('about.index', [
-            'mode' => $this->mode(),
+            'mode' => $content['about_mode'] ?? 'brand',
+            'content' => $content,
             'visible' => $visible,
-            'founder' => array_merge($founder, ['links' => $links]),
-            'showAcknowledgements' => (bool) config('ritnova.about.show_acknowledgements', false),
+            'founder' => [
+                'name' => $content['about_founder_name'],
+                'role' => $content['about_founder_role'],
+                'focus' => $content['about_founder_focus'],
+                'affiliation' => $content['about_founder_affiliation'],
+                'photoUrl' => AboutContent::photoUrl($content['about_founder_photo'] ?? null),
+                'bioParagraphs' => AboutContent::paragraphs($content['about_founder_bio']),
+                'links' => $links,
+            ],
+            'programParagraphs' => AboutContent::paragraphs($content['about_program_body']),
+            'noteTeaserParagraphs' => array_slice(AboutContent::paragraphs($content['about_note_body']), 0, 2),
+            'showAcknowledgements' => ($content['about_show_acknowledgements'] ?? '0') === '1',
             'contacts' => [
                 'researcher' => $settings['contact_researcher'] ?? null,
                 'technical' => $settings['contact_technical'] ?? null,
@@ -32,7 +49,8 @@ class AboutController extends Controller
 
     public function foundersNote(): View
     {
-        $visible = $this->visibleSections();
+        $content = AboutContent::current();
+        $visible = AboutContent::visibleSections($content);
 
         // Pembatasan di sisi server untuk mode Research atau saat section note tidak berstatus published.
         if (! ($visible['note'] ?? false)) {
@@ -40,32 +58,24 @@ class AboutController extends Controller
         }
 
         return view('about.founders-note', [
-            'founder' => config('ritnova.about.founder', []),
+            'content' => $content,
+            'notePhotoUrl' => AboutContent::photoUrl($content['about_note_photo'] ?? null),
+            'noteParagraphs' => AboutContent::paragraphs($content['about_note_body']),
+            'founderName' => $content['about_founder_name'],
         ]);
     }
 
-    private function mode(): string
+    public function media(string $file): BinaryFileResponse
     {
-        $mode = config('ritnova.about.mode', 'brand');
+        $safe = basename($file);
+        $path = Storage::disk('public')->path('about/'.$safe);
 
-        return in_array($mode, ['research', 'brand'], true) ? $mode : 'brand';
-    }
-
-    /** @return array<string, bool> */
-    private function visibleSections(): array
-    {
-        $configured = config('ritnova.about.sections', []);
-        $isResearch = $this->mode() === 'research';
-
-        $visible = [];
-        foreach ($configured as $key => $status) {
-            $isPublished = $status === 'published';
-            if ($isResearch && in_array($key, ['change', 'note'], true)) {
-                $isPublished = false;
-            }
-            $visible[$key] = $isPublished;
+        if (! is_file($path)) {
+            abort(404);
         }
 
-        return $visible;
+        return response()->file($path, [
+            'Cache-Control' => 'public, max-age=604800',
+        ]);
     }
 }
