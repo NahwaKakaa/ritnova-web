@@ -58,10 +58,15 @@
         {{-- 02 / Who We Are --}}
         @if ($visible['program'] ?? true)
             <section id="program" class="border-b border-ink/5 py-12 md:py-16">
-                <div class="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
+                <div class="grid items-start gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
                     <div>
                         <p class="eyebrow mb-2 uppercase tracking-wider">Who We Are</p>
                         <h2 class="text-3xl leading-tight font-bold sm:text-4xl">{{ $content['about_program_title'] }}</h2>
+                        @if (! empty($programPhotoUrl))
+                            <div class="mt-6 overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-ink/5 shadow-[var(--shadow-card)]">
+                                <img src="{{ $programPhotoUrl }}" alt="Ilustrasi orbit sirkadian manusia dan teknologi RITNOVA" class="w-full object-cover">
+                            </div>
+                        @endif
                     </div>
                     <div class="space-y-4 text-justify text-base leading-[1.7] text-ink/85 sm:text-[17px]">
                         @foreach ($programParagraphs as $p)

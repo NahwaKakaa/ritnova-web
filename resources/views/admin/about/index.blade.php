@@ -192,9 +192,26 @@
                 </div>
             </div>
 
-            <div>
-                <label class="label" for="about_program_title">Judul Who We Are</label>
-                <input class="input" id="about_program_title" name="about_program_title" value="{{ old('about_program_title', $values['about_program_title']) }}" required>
+            <div class="grid items-start gap-5 sm:grid-cols-[12rem_1fr]">
+                <div>
+                    <img src="{{ \App\Support\AboutContent::photoUrl($values['about_program_photo']) }}" alt="Gambar Who We Are saat ini" class="w-full rounded-xl bg-surface object-cover ring-1 ring-ink/10">
+                    @if (str_starts_with($values['about_program_photo'], \App\Support\AboutContent::MEDIA_PREFIX))
+                        <label class="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs muted">
+                            <input type="checkbox" name="reset_program_photo" value="1">
+                            <span>Kembalikan gambar bawaan</span>
+                        </label>
+                    @endif
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="label" for="program_photo">Ganti gambar pendukung Who We Are (JPG/PNG/WEBP, maks 4 MB)</label>
+                        <input class="input py-2 text-sm" id="program_photo" name="program_photo" type="file" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                    <div>
+                        <label class="label" for="about_program_title">Judul Who We Are</label>
+                        <input class="input" id="about_program_title" name="about_program_title" value="{{ old('about_program_title', $values['about_program_title']) }}" required>
+                    </div>
+                </div>
             </div>
             <div>
                 <label class="label" for="about_program_body">Isi Who We Are (pisahkan antarparagraf dengan satu baris kosong)</label>

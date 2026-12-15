@@ -38,6 +38,7 @@ class AboutController extends Controller
                 'links' => $links,
             ],
             'programParagraphs' => AboutContent::paragraphs($content['about_program_body']),
+            'programPhotoUrl' => AboutContent::photoUrl($content['about_program_photo'] ?? null),
             'noteTeaserParagraphs' => array_slice(AboutContent::paragraphs($content['about_note_body']), 0, 2),
             'showAcknowledgements' => ($content['about_show_acknowledgements'] ?? '0') === '1',
             'contacts' => [

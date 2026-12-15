@@ -58,21 +58,24 @@ class AboutController extends Controller
 
             'founder_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'note_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'program_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'reset_founder_photo' => ['nullable', 'boolean'],
             'reset_note_photo' => ['nullable', 'boolean'],
+            'reset_program_photo' => ['nullable', 'boolean'],
         ], $sectionRules), [
             'about_founder_linkedin.url' => 'Tautan LinkedIn harus diawali http:// atau https://.',
             'about_founder_scholar.url' => 'Tautan Google Scholar harus diawali http:// atau https://.',
             'about_founder_researchgate.url' => 'Tautan ResearchGate harus diawali http:// atau https://.',
             'founder_photo.image' => 'Foto founder harus berupa gambar (JPG, PNG, atau WEBP).',
             'note_photo.image' => 'Foto Catatan Founder harus berupa gambar (JPG, PNG, atau WEBP).',
+            'program_photo.image' => 'Gambar Who We Are harus berupa gambar (JPG, PNG, atau WEBP).',
         ]);
 
         $old = AboutContent::current();
         $new = [];
 
         foreach (array_keys($old) as $key) {
-            if (in_array($key, ['about_founder_photo', 'about_note_photo'], true)) {
+            if (in_array($key, ['about_founder_photo', 'about_note_photo', 'about_program_photo'], true)) {
                 continue;
             }
             if ($key === 'about_show_acknowledgements') {
@@ -98,6 +101,15 @@ class AboutController extends Controller
             $old['about_note_photo'],
             'images/syabil-founders-note.jpg',
             'founders-note'
+        );
+
+        $new['about_program_photo'] = $this->handlePhotoUpload(
+            $request,
+            'program_photo',
+            'reset_program_photo',
+            $old['about_program_photo'],
+            'images/orbit-sirkadian-manusia-teknologi.jpg',
+            'program'
         );
 
         foreach ($new as $key => $value) {

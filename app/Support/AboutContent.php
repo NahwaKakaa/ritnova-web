@@ -36,6 +36,7 @@ class AboutContent
             'about_hero_subtitle' => 'Ilmu pengetahuan untuk memahami ritme kehidupan manusia.',
 
             'about_program_title' => 'Science, technology, and the rhythm of human life.',
+            'about_program_photo' => 'images/orbit-sirkadian-manusia-teknologi.jpg',
             'about_program_body' => implode("\n\n", [
                 'RITNOVA merupakan inisiatif kesehatan digital yang berangkat dari ketertarikan terhadap hubungan antara ritme biologis, perilaku manusia, dan dinamika kehidupan sosial.',
                 'Dikembangkan melalui pendekatan ilmu promosi kesehatan, ilmu perilaku, kesehatan sirkadian, dan teknologi digital, RITNOVA berupaya mendekatkan pemahaman ilmiah mengenai kesehatan tidur dengan kehidupan sehari-hari.',
