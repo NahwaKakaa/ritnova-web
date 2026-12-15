@@ -109,4 +109,42 @@ return [
         'intervention' => 'Intervensi',
         'comparison' => 'Pembanding',
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Halaman About & Kendali Publikasi RCT (TOR v1.0)
+    |--------------------------------------------------------------------------
+    | mode:
+    |   'research' : hanya copy netral (menyembunyikan arah perubahan & Founder's Note di server).
+    |   'brand'    : seluruh section dan halaman /about/founders-note tampil penuh.
+    */
+    'about' => [
+        'mode' => env('RITNOVA_ABOUT_MODE', 'brand'),
+        'sections' => [
+            'hero' => env('RITNOVA_ABOUT_HERO', 'published'),
+            'program' => env('RITNOVA_ABOUT_PROGRAM', 'published'),
+            'identity' => env('RITNOVA_ABOUT_IDENTITY', 'published'),
+            'change' => env('RITNOVA_ABOUT_CHANGE', 'published'),
+            'science' => env('RITNOVA_ABOUT_SCIENCE', 'published'),
+            'founder' => env('RITNOVA_ABOUT_FOUNDER', 'published'),
+            'note' => env('RITNOVA_ABOUT_NOTE', 'published'),
+            'closing' => env('RITNOVA_ABOUT_CLOSING', 'published'),
+        ],
+        'founder' => [
+            'name' => 'Syabil Gema Syuhada, S.K.M.',
+            'role' => 'Founder & Research Initiator',
+            'focus' => 'Public Health · Behavioral Science · Sleep & Circadian Health',
+            'affiliation' => 'Universitas Hasanuddin, Indonesia',
+            // Isi path gambar di public/ setelah foto resmi disetujui; null menampilkan monogram.
+            'photo' => env('RITNOVA_FOUNDER_PHOTO', 'images/syabil-gema-syuhada.jpg'),
+            // Hanya isi URL yang sudah diverifikasi pemilik; nilai null tidak ditampilkan.
+            'links' => [
+                'LinkedIn' => env('RITNOVA_FOUNDER_LINKEDIN'),
+                'Google Scholar' => env('RITNOVA_FOUNDER_SCHOLAR'),
+                'ResearchGate' => env('RITNOVA_FOUNDER_RESEARCHGATE'),
+            ],
+        ],
+        // Tampilkan blok Research & Acknowledgements hanya setelah konfirmasi pembimbing/kolaborator.
+        'show_acknowledgements' => (bool) env('RITNOVA_ABOUT_ACKNOWLEDGEMENTS', false),
+    ],
 ];

@@ -9,6 +9,7 @@
                 <nav class="hidden items-center gap-1 text-sm md:flex" data-scrollspy>
                     <a href="#cara-kerja" class="rounded-full px-3.5 py-2 text-white/70 transition hover:bg-white/10 hover:text-white aria-[current=true]:bg-white/15 aria-[current=true]:text-white">Program</a>
                     <a href="#fitur" class="rounded-full px-3.5 py-2 text-white/70 transition hover:bg-white/10 hover:text-white aria-[current=true]:bg-white/15 aria-[current=true]:text-white">Fitur</a>
+                    <a href="{{ route('about') }}" class="rounded-full px-3.5 py-2 text-white/70 transition hover:bg-white/10 hover:text-white">Tentang</a>
                     @if ($faqs->isNotEmpty())<a href="#faq" class="rounded-full px-3.5 py-2 text-white/70 transition hover:bg-white/10 hover:text-white aria-[current=true]:bg-white/15 aria-[current=true]:text-white">FAQ</a>@endif
                 </nav>
                 <div class="flex items-center gap-2">
@@ -110,7 +111,7 @@
         </section>
 
         {{-- Privasi & persetujuan --}}
-        <section class="panel-lavender mb-16 grid gap-6 md:grid-cols-[auto_1fr] md:items-start md:p-10">
+        <section id="privasi" class="panel-lavender mb-16 grid gap-6 md:grid-cols-[auto_1fr] md:items-start md:p-10">
             <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-brand"><x-icon name="shield" class="h-6 w-6" /></span>
             <div>
                 <h2 class="mb-4 text-2xl font-bold">Privasi dan persetujuanmu</h2>
@@ -143,9 +144,16 @@
     </main>
 
     <footer class="border-t border-ink/5 py-8">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 text-xs muted sm:flex-row">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs muted sm:flex-row">
             <x-logo class="scale-90" />
-            <p>Program edukasi, bukan layanan diagnosis. Data peserta dilindungi dan hanya dapat diakses tim peneliti.</p>
+            <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Navigasi footer">
+                <a href="{{ route('landing') }}" class="hover:text-brand">Beranda</a>
+                <a href="#cara-kerja" class="hover:text-brand">Program</a>
+                <a href="{{ route('about') }}" class="hover:text-brand">Tentang</a>
+                @if ($faqs->isNotEmpty())<a href="#faq" class="hover:text-brand">FAQ</a>@endif
+                <a href="#privasi" class="hover:text-brand">Privasi</a>
+            </nav>
+            <p class="text-center sm:text-right">Program edukasi, bukan layanan diagnosis. Data peserta dilindungi dan hanya dapat diakses tim peneliti.</p>
         </div>
     </footer>
 @endsection

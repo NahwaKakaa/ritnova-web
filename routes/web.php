@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\LandingController;
@@ -7,6 +8,8 @@ use App\Http\Controllers\Participant;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
+Route::get('/about', [AboutController::class, 'index'])->name('about');
+Route::get('/about/founders-note', [AboutController::class, 'foundersNote'])->name('about.founders-note');
 
 // Simulator SJL (slider) — tanpa menyimpan data; dipakai di landing & SJL Check.
 Route::post('/sjl/simulasi', \App\Http\Controllers\SjlSimulatorController::class)->middleware('throttle:90,1')->name('sjl.simulate');
