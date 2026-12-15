@@ -31,11 +31,18 @@
         </nav>
 
         <article>
-            <header class="mb-10 border-b border-ink/10 pb-8">
+            <header class="mb-8 border-b border-ink/10 pb-8">
                 <p class="eyebrow mb-3 tracking-wider uppercase">Founder’s Note</p>
                 <h1 class="mb-3 text-3xl leading-[1.12] font-bold sm:text-4xl">The Science of the Overlooked</h1>
                 <p class="text-lg italic muted">A personal reflection on why RITNOVA began.</p>
             </header>
+
+            <figure class="mb-10 max-w-md">
+                <div class="overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-ink/5 shadow-[var(--shadow-card)]">
+                    <img src="{{ asset('images/syabil-founders-note.jpg') }}" alt="Syabil Gema Syuhada, penggagas RITNOVA" class="w-full object-cover">
+                </div>
+                <figcaption class="mt-2.5 text-xs muted">Syabil Gema Syuhada — Founder &amp; Research Initiator of RITNOVA</figcaption>
+            </figure>
 
             <div class="space-y-6 text-base leading-[1.75] text-ink/90 sm:text-[18px]">
                 <p>Ada sesuatu yang menarik dari kehidupan manusia. Semakin akrab kita dengan suatu hal, terkadang semakin jarang kita mempertanyakan maknanya.</p>
