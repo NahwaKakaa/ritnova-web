@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('admin.about.update') }}" enctype="multipart/form-data" class="max-w-4xl space-y-6">
+    <form method="POST" action="{{ route('admin.about.update') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf @method('PUT')
 
         {{-- 1. Kendali Publikasi & Integritas RCT --}}
