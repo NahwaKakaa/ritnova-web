@@ -32,6 +32,12 @@ sehingga folder itu tidak bisa dibuka lewat domain Lonjoboko.
 
 ## Memperbarui versi
 
+### Otomatis (push ke `main`)
+1. Setiap `push` ke `main` yang lolos workflow **Tests** (SQLite & MySQL) otomatis memicu **Paket deploy** untuk membuat Release baru (`deploy-YYYYMMDD-HHMM`).
+2. Di cPanel (pasang 1 kali): salin `scripts/autodeploy.sh` ke `~/ritnova-autodeploy.sh` (`chmod +x ~/ritnova-autodeploy.sh`) dan tambahkan cron setiap 5 menit:
+   `*/5 * * * * /home/lonz8291/ritnova-autodeploy.sh >> /dev/null 2>&1`
+
+### Manual
 1. GitHub → Actions → **Paket deploy** → Run workflow. Hasilnya `ritnova-deploy.zip` di Releases.
 2. cPanel → Terminal (ganti `TAG` dengan nama release terbaru):
 
