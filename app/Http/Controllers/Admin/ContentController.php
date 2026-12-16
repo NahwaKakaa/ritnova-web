@@ -50,7 +50,15 @@ class ContentController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'objective' => ['nullable', 'string', 'max:1000'],
             'media_type' => ['required', Rule::in(array_keys(config('ritnova.media_labels')))],
-            'media_url' => ['nullable', 'url:https,http', 'max:500'],
+            'media_url' => ['nullable', 'string', 'max:2500', function (string $attribute, mixed $value, \Closure $fail) {
+                $lines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) $value) ?: []), fn ($v) => $v !== '');
+                foreach ($lines as $line) {
+                    if (! preg_match('/^(https?:\/\/|\/media\/)/i', $line)) {
+                        $fail('Setiap tautan media harus diawali http://, https://, atau /media/.');
+                        return;
+                    }
+                }
+            }],
             'media_alt_text' => ['nullable', 'string', 'max:1000'],
             'transcript' => ['nullable', 'string', 'max:60000'],
             'key_message' => ['nullable', 'string', 'max:1000'],

@@ -46,8 +46,8 @@
                 </fieldset>
                 <div>
                     <label class="label" for="media_url">Tautan media</label>
-                    <input id="media_url" name="media_url" type="url" value="{{ old('media_url', $s->media_url) }}" class="input" placeholder="https://youtu.be/… atau tautan file audio/gambar">
-                    <p class="mt-1.5 text-xs muted">Video: YouTube unlisted atau file video. Podcast: file audio. Infografis: file gambar.</p>
+                    <textarea id="media_url" name="media_url" rows="3" class="input" placeholder="https://youtu.be/… atau /media/sessions/… (untuk infografis berurutan, isi satu tautan per baris)">{{ old('media_url', $s->media_url) }}</textarea>
+                    <p class="mt-1.5 text-xs muted">Video: YouTube unlisted atau file video. Podcast: file audio. Infografis: 1 gambar atau beberapa panel berurutan (satu tautan per baris).</p>
                 </div>
                 <div>
                     <label class="label" for="media_alt_text">Teks alternatif infografis</label>

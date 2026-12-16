@@ -29,4 +29,18 @@ class LearningSession extends Model
     {
         return $this->hasMany(SessionProgress::class);
     }
+
+    /** Daftar URL/path panel media (mendukung 1 baris atau multi-baris untuk infografis berurutan). */
+    /** @return list<string> */
+    public function panelUrls(): array
+    {
+        if ($this->media_url === null || trim($this->media_url) === '') {
+            return [];
+        }
+
+        return array_values(array_filter(
+            array_map('trim', preg_split('/\r\n|\r|\n/', $this->media_url) ?: []),
+            fn (string $url) => $url !== ''
+        ));
+    }
 }

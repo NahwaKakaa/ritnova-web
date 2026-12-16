@@ -61,10 +61,26 @@
                     @if ($session->objective)<p class="muted">{{ $session->objective }}</p>@endif
                 </div>
 
+                @php
+                    $videoSubtitle = null;
+                    $videoPoster = null;
+                    if ($session->media_type === 'video' && $session->media_url && str_starts_with($session->media_url, '/media/sessions/')) {
+                        $vtt = preg_replace('/(_720p)?\.mp4$/i', '.vtt', $session->media_url);
+                        if ($vtt && is_file(public_path(ltrim($vtt, '/')))) {
+                            $videoSubtitle = $vtt;
+                        }
+                        $thumb = preg_replace('/_ANIM_v\d+(_720p)?\.mp4$/i', '_THUMBNAIL.png', $session->media_url);
+                        if ($thumb && is_file(public_path(ltrim($thumb, '/')))) {
+                            $videoPoster = $thumb;
+                        }
+                    }
+                @endphp
                 <div class="px-5 sm:px-6"
                      data-session-media
                      data-type="{{ $session->media_type }}"
                      data-src="{{ $session->media_url }}"
+                     @if ($videoSubtitle) data-subtitle="{{ $videoSubtitle }}" @endif
+                     @if ($videoPoster) data-poster="{{ $videoPoster }}" @endif
                      data-track-url="{{ route('learning.media', $session) }}"
                      data-pct="{{ $progress->media_completion_pct }}"
                      data-min-seconds="{{ config('ritnova.infographic_min_seconds') }}"
@@ -77,10 +93,86 @@
                     @elseif ($session->media_type === 'video')
                         <div class="aspect-video overflow-hidden rounded-2xl bg-night" data-player></div>
                     @elseif ($session->media_type === 'podcast')
-                        <div class="rounded-2xl bg-night p-5"><audio class="w-full" controls preload="metadata" src="{{ $session->media_url }}" data-player></audio></div>
+                        <div class="panel-night p-5 sm:p-7">
+                            <div class="mb-5 flex items-center justify-between gap-4">
+                                <div class="flex min-w-0 items-center gap-4">
+                                    <span class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#B6A5FA] ring-1 ring-white/15">
+                                        <x-icon name="headphones" class="h-6 w-6" />
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] font-semibold tracking-wider text-[#F5B38E] uppercase">Podcast · Sesi {{ str_pad($session->number, 2, '0', STR_PAD_LEFT) }}</p>
+                                        <p class="truncate text-base font-bold text-white sm:text-lg">{{ $session->title }}</p>
+                                        @if ($session->estimated_minutes)
+                                            <p class="text-xs text-white/60">Estimasi {{ $session->estimated_minutes }} menit · dengarkan dengan santai</p>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="hidden items-end gap-1 sm:flex" aria-hidden="true">
+                                    @foreach ([12, 22, 16, 28, 18, 24, 14] as $i => $h)
+                                        <span class="w-1 rounded-full {{ $i % 2 === 0 ? 'bg-[#B6A5FA]/65' : 'bg-[#F5B38E]/65' }}" style="height: {{ $h }}px"></span>
+                                    @endforeach
+                                </div>
+                            </div>
+                            <div class="rounded-2xl bg-white/8 p-4 ring-1 ring-white/12" data-podcast-ui>
+                                <audio preload="metadata" src="{{ $session->media_url }}" data-player class="hidden"></audio>
+                                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                                    <button type="button" data-pod-toggle aria-label="Putar podcast" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-[0_6px_20px_-4px_rgb(132_116_229/0.7)] transition hover:bg-secondary focus-visible:outline-none">
+                                        <svg data-pod-play viewBox="0 0 24 24" class="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                                        <svg data-pod-pause viewBox="0 0 24 24" class="hidden h-5 w-5" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                                    </button>
+                                    <div class="min-w-0 flex-1">
+                                        <input type="range" min="0" max="1000" value="0" step="1" data-pod-seek aria-label="Posisi audio" class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#B6A5FA]">
+                                        <div class="mt-2 flex items-center justify-between text-xs text-white/70 num">
+                                            <span data-pod-current>00:00</span>
+                                            <span data-pod-duration>--:--</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" data-pod-back="-15" aria-label="Mundur 15 detik" class="flex h-10 items-center justify-center rounded-xl bg-white/10 px-2.5 text-xs font-semibold text-white/85 transition hover:bg-white/20">-15d</button>
+                                        <button type="button" data-pod-rate aria-label="Kecepatan putar" class="flex h-10 min-w-11 items-center justify-center rounded-xl bg-white/10 px-2.5 text-xs font-semibold text-[#F5B38E] transition hover:bg-white/20 num">1x</button>
+                                        <button type="button" data-pod-mute aria-label="Bisukan suara" class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/85 transition hover:bg-white/20">
+                                            <svg data-pod-vol-on viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                                            <svg data-pod-vol-off viewBox="0 0 24 24" class="hidden h-4 w-4 text-[#F5B38E]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     @else
-                        <img class="w-full rounded-2xl" src="{{ $session->media_url }}" alt="{{ $session->media_alt_text ?? $session->title }}" data-player>
-                        <div data-infographic-end class="h-1"></div>
+                        @php $panels = $session->panelUrls(); @endphp
+                        @if (count($panels) > 1)
+                            <div class="space-y-3" data-infographic-carousel data-player>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="pill-open num" data-carousel-status>Panel 1 / {{ count($panels) }}</span>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" class="btn-secondary btn-sm min-h-11 px-3.5" data-carousel-prev aria-label="Panel sebelumnya" disabled>
+                                            <x-icon name="arrow-left" class="h-4 w-4" /> Sebelumnya
+                                        </button>
+                                        <button type="button" class="btn-primary btn-sm min-h-11 px-3.5" data-carousel-next aria-label="Panel berikutnya">
+                                            Lanjut <x-icon name="arrow-right" class="h-4 w-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl bg-night" data-carousel-track tabindex="0" role="region" aria-label="Carousel infografis {{ $session->title }}">
+                                    @foreach ($panels as $i => $panelUrl)
+                                        <div class="flex w-full shrink-0 snap-center items-center justify-center p-2 sm:p-4" data-carousel-slide="{{ $i }}">
+                                            <img class="max-h-[78vh] w-auto rounded-xl object-contain" src="{{ $panelUrl }}" alt="{{ ($session->media_alt_text ?? $session->title).' — Panel '.($i + 1).' dari '.count($panels) }}" loading="{{ $i === 0 ? 'eager' : 'lazy' }}">
+                                        </div>
+                                    @endforeach
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div class="flex items-center gap-1.5" role="tablist" aria-label="Pilih panel">
+                                        @foreach ($panels as $i => $panelUrl)
+                                            <button type="button" data-carousel-dot="{{ $i }}" aria-label="Buka panel {{ $i + 1 }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" @class(['h-2.5 rounded-full transition-all', 'w-7 bg-primary' => $i === 0, 'w-2.5 bg-ink/20 hover:bg-ink/40' => $i !== 0])></button>
+                                        @endforeach
+                                    </div>
+                                    <p class="text-xs muted">Geser kiri/kanan atau tekan Lanjut untuk melihat semua panel.</p>
+                                </div>
+                            </div>
+                        @else
+                            <img class="w-full rounded-2xl" src="{{ $panels[0] ?? $session->media_url }}" alt="{{ $session->media_alt_text ?? $session->title }}" data-player>
+                            <div data-infographic-end class="h-1"></div>
+                        @endif
                     @endif
                 </div>
 

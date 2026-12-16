@@ -106,23 +106,166 @@ function setupTracker(root) {
         } else {
             const video = document.createElement('video');
             Object.assign(video, { src, controls: true, preload: 'metadata', className: 'h-full w-full' });
+            if (root.dataset.poster) video.poster = root.dataset.poster;
+            if (root.dataset.subtitle) {
+                const track = document.createElement('track');
+                Object.assign(track, { kind: 'subtitles', srclang: 'id', label: 'Indonesia', src: root.dataset.subtitle, default: true });
+                video.appendChild(track);
+            }
             holder.replaceWith(video);
             trackMediaElement(video);
         }
     } else if (type === 'podcast') {
-        trackMediaElement(root.querySelector('[data-player]'));
+        const audio = root.querySelector('[data-player]');
+        trackMediaElement(audio);
+
+        const ui = root.querySelector('[data-podcast-ui]');
+        if (ui && audio) {
+            const toggle = ui.querySelector('[data-pod-toggle]');
+            const playIcon = ui.querySelector('[data-pod-play]');
+            const pauseIcon = ui.querySelector('[data-pod-pause]');
+            const seek = ui.querySelector('[data-pod-seek]');
+            const curEl = ui.querySelector('[data-pod-current]');
+            const durEl = ui.querySelector('[data-pod-duration]');
+            const backBtn = ui.querySelector('[data-pod-back]');
+            const rateBtn = ui.querySelector('[data-pod-rate]');
+            const muteBtn = ui.querySelector('[data-pod-mute]');
+            const volOn = ui.querySelector('[data-pod-vol-on]');
+            const volOff = ui.querySelector('[data-pod-vol-off]');
+            const rates = [1, 1.25, 1.5];
+            let rateIdx = 0;
+
+            const fmt = (sec) => {
+                if (!Number.isFinite(sec) || sec < 0) return '--:--';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            };
+
+            const syncPlayState = () => {
+                const playing = !audio.paused && !audio.ended;
+                playIcon?.classList.toggle('hidden', playing);
+                pauseIcon?.classList.toggle('hidden', !playing);
+                toggle?.setAttribute('aria-label', playing ? 'Jeda podcast' : 'Putar podcast');
+            };
+
+            const syncTime = () => {
+                if (curEl) curEl.textContent = fmt(audio.currentTime);
+                if (durEl && Number.isFinite(audio.duration)) durEl.textContent = fmt(audio.duration);
+                if (seek && audio.duration > 0) {
+                    seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+                }
+            };
+
+            toggle?.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+            audio.addEventListener('play', syncPlayState);
+            audio.addEventListener('pause', syncPlayState);
+            audio.addEventListener('ended', syncPlayState);
+            audio.addEventListener('loadedmetadata', syncTime);
+            audio.addEventListener('timeupdate', syncTime);
+
+            seek?.addEventListener('input', () => {
+                if (audio.duration > 0) {
+                    audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+                    syncTime();
+                }
+            });
+
+            backBtn?.addEventListener('click', () => {
+                audio.currentTime = Math.max(0, audio.currentTime - 15);
+                syncTime();
+            });
+
+            rateBtn?.addEventListener('click', () => {
+                rateIdx = (rateIdx + 1) % rates.length;
+                audio.playbackRate = rates[rateIdx];
+                rateBtn.textContent = `${rates[rateIdx]}x`;
+            });
+
+            muteBtn?.addEventListener('click', () => {
+                audio.muted = !audio.muted;
+                volOn?.classList.toggle('hidden', audio.muted);
+                volOff?.classList.toggle('hidden', !audio.muted);
+            });
+        }
     } else {
-        // Infografis
+        // Infografis (tunggal atau carousel multi-panel)
         const minSeconds = Number(root.dataset.minSeconds || 45);
-        const end = root.querySelector('[data-infographic-end]');
-        let reachedEnd = false;
+        const carousel = root.querySelector('[data-infographic-carousel]');
         let readSeconds = 0;
         let visible = false;
-        new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) reachedEnd = true; }), { threshold: 1 }).observe(end);
+
         new IntersectionObserver((entries) => entries.forEach((e) => { visible = e.isIntersecting; }), { threshold: 0.3 }).observe(root.querySelector('[data-player]'));
         isActive = () => visible;
         setInterval(() => { if (visible && document.visibilityState === 'visible') readSeconds += 1; }, 1000);
-        currentPct = () => (reachedEnd && readSeconds >= minSeconds ? 1 : Math.min(0.9, readSeconds / minSeconds * 0.9));
+
+        if (carousel) {
+            const track = carousel.querySelector('[data-carousel-track]');
+            const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
+            const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
+            const prevBtn = carousel.querySelector('[data-carousel-prev]');
+            const nextBtn = carousel.querySelector('[data-carousel-next]');
+            const status = carousel.querySelector('[data-carousel-status]');
+            const visited = new Set([0]);
+            let currentIndex = 0;
+
+            const syncUi = (idx) => {
+                currentIndex = Math.max(0, Math.min(slides.length - 1, idx));
+                visited.add(currentIndex);
+                if (status) status.textContent = `Panel ${currentIndex + 1} / ${slides.length}`;
+                if (prevBtn) prevBtn.disabled = currentIndex === 0;
+                if (nextBtn) nextBtn.disabled = currentIndex === slides.length - 1;
+                dots.forEach((dot, i) => {
+                    const active = i === currentIndex;
+                    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+                    dot.className = active
+                        ? 'h-2.5 w-7 rounded-full bg-primary transition-all'
+                        : `h-2.5 w-2.5 rounded-full transition-all ${visited.has(i) ? 'bg-brand/45' : 'bg-ink/20 hover:bg-ink/40'}`;
+                });
+            };
+
+            const goTo = (idx) => {
+                const target = Math.max(0, Math.min(slides.length - 1, idx));
+                const slide = slides[target];
+                if (slide && track) {
+                    track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+                }
+                syncUi(target);
+            };
+
+            prevBtn?.addEventListener('click', () => goTo(currentIndex - 1));
+            nextBtn?.addEventListener('click', () => goTo(currentIndex + 1));
+            dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+            track?.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentIndex + 1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(currentIndex - 1); }
+            });
+
+            if (track && slides.length > 0) {
+                const slideObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+                            const idx = Number(entry.target.dataset.carouselSlide || 0);
+                            syncUi(idx);
+                        }
+                    });
+                }, { root: track, threshold: 0.6 });
+                slides.forEach((s) => slideObserver.observe(s));
+            }
+
+            currentPct = () => {
+                const panelRatio = visited.size / Math.max(1, slides.length);
+                const timeRatio = Math.min(1, readSeconds / Math.max(1, minSeconds));
+                return visited.size >= slides.length && timeRatio >= 1
+                    ? 1
+                    : Math.min(0.95, panelRatio * 0.5 + timeRatio * 0.45);
+            };
+        } else {
+            const end = root.querySelector('[data-infographic-end]');
+            let reachedEnd = false;
+            new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) reachedEnd = true; }), { threshold: 1 }).observe(end);
+            currentPct = () => (reachedEnd && readSeconds >= minSeconds ? 1 : Math.min(0.9, readSeconds / minSeconds * 0.9));
+        }
     }
 
     function trackMediaElement(el) {
