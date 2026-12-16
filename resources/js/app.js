@@ -352,18 +352,18 @@ document.querySelectorAll('[data-celebrate]').forEach((overlay) => {
         apply();
     });
 
-    // Artikel pembanding: catat durasi halaman aktif dibaca (ping tiap 15 detik selama tab terlihat).
+    // Artikel pembanding: catat durasi halaman aktif dibaca (ping tiap 60 detik selama tab terlihat).
     document.querySelectorAll('[data-article-timer]').forEach((el) => {
         const url = el.dataset.articleTimer;
         const token = document.querySelector('meta[name="csrf-token"]')?.content;
         let last = Date.now();
         const send = () => {
-            const seconds = Math.min(30, Math.round((Date.now() - last) / 1000));
+            const seconds = Math.min(75, Math.round((Date.now() - last) / 1000));
             last = Date.now();
             if (seconds < 1) return;
             fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, Accept: 'application/json' }, body: JSON.stringify({ seconds }) }).catch(() => {});
         };
-        setInterval(() => { if (document.visibilityState === 'visible') send(); else last = Date.now(); }, 15000);
+        setInterval(() => { if (document.visibilityState === 'visible') send(); else last = Date.now(); }, 60000);
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); else last = Date.now(); });
     });
 

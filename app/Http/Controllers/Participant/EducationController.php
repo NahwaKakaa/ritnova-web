@@ -18,7 +18,7 @@ use Illuminate\View\View;
 class EducationController extends Controller
 {
     /** Batas tambahan durasi per ping (detik), supaya tab yang tertinggal terbuka tidak menggelembungkan data. */
-    private const MAX_PING_SECONDS = 30;
+    private const MAX_PING_SECONDS = 75;
 
     public function index(Request $request): View
     {

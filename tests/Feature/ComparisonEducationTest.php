@@ -59,7 +59,7 @@ class ComparisonEducationTest extends TestCase
         $this->actingAs($user)->post('/edukasi/1/selesai')->assertRedirect(route('education.index'));
 
         $read = ArticleRead::where('user_id', $user->id)->firstOrFail();
-        $this->assertSame(45, $read->active_seconds);
+        $this->assertSame(90, $read->active_seconds);
         $this->assertSame($article->version, $read->version_opened);
         $this->assertSame($article->version, $read->completed_version);
         $this->assertNotNull($read->completed_at);

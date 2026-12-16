@@ -115,7 +115,7 @@ Menunggu peneliti: butir SSE dan rMEQ, ketentuan malam valid SJL, tanggal final,
 Sesuai spesifikasi peneliti (30 Nov 2026), di luar daftar fitur awal.
 
 - Menu pembanding: Beranda, Edukasi Tidur, Catatan Tidur, Pengukuran, Bantuan, Profil (lewat tombol akun).
-- Edukasi kesehatan tidur standar: 4 artikel (`comparison_articles`), rilis Senin minggu ke-n pukul 19.00 WITA (bisa diubah admin per kohort), tombol "Tandai Sudah Dibaca". Log akses di `article_reads`: pertama/terakhir dibuka, jumlah buka, durasi halaman aktif (ping tiap 15 detik, maks 30 detik per ping), waktu selesai, versi. Hanya `group:comparison`.
+- Edukasi kesehatan tidur standar: 4 artikel (`comparison_articles`), rilis Senin minggu ke-n pukul 19.00 WITA (bisa diubah admin per kohort), tombol "Tandai Sudah Dibaca". Log akses di `article_reads`: pertama/terakhir dibuka, jumlah buka, durasi halaman aktif (ping tiap 60 detik, maks 75 detik per ping (diperlambat 16 Des 2026 untuk mengurangi beban shared hosting: 20 entry processes, 1 CPU)), waktu selesai, versi. Hanya `group:comparison`.
 - Isi artikel diisi peneliti di admin ("Artikel pembanding"); setiap perubahan judul/isi menaikkan versi dan menyimpan salinan di `comparison_article_versions`. Pemantauan di "Keterbacaan". Dataset ekspor `article_reads`.
 - Catatan tidur pembanding: riwayat netral (tabel) tanpa grafik, SJL, atau interpretasi.
 - Beranda pembanding: kartu artikel dan "Informasi penelitian". Bantuan dan Informasi: panduan singkat + kontak dari menu admin "Info & kontak peserta" (`site_settings`).
