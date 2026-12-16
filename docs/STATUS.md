@@ -120,3 +120,4 @@ Sesuai spesifikasi peneliti (30 Nov 2026), di luar daftar fitur awal.
 - Catatan tidur pembanding: riwayat netral (tabel) tanpa grafik, SJL, atau interpretasi.
 - Beranda pembanding: kartu artikel dan "Informasi penelitian". Bantuan dan Informasi: panduan singkat + kontak dari menu admin "Info & kontak peserta" (`site_settings`).
 - Notifikasi web saat artikel terbit: `ritnova:notify-articles` (scheduler tiap menit).
+- 16 Des 2026: pelacakan media sesi dikirim tiap 30 detik (sebelumnya 15), plus kiriman langsung saat media dijeda/selesai, untuk mengurangi beban shared hosting (20 entry processes, 1 CPU).

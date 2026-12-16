@@ -4,9 +4,9 @@
  * - Video YouTube: IFrame API; video lain: <video>. Podcast: <audio>.
  * - Infografis: dianggap selesai setelah digulir sampai akhir DAN dibaca minimal N detik.
  * - Detik aktif hanya dihitung saat tab terlihat dan media sedang diputar/dibaca.
- * - Persentase dikirim ke server; status "selesai" tetap diputuskan server.
+ * - Persentase dikirim tiap 30 detik, dan langsung saat media dijeda/selesai atau infografis selesai dibaca; status "selesai" tetap diputuskan server.
  */
-const SEND_EVERY_MS = 15000;
+const SEND_EVERY_MS = 30000;
 
 function youtubeId(url) {
     const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
@@ -94,10 +94,23 @@ function setupTracker(root) {
         if (id) {
             let player;
             loadYouTubeApi().then((YT) => {
-                player = new YT.Player(holder, { videoId: id, width: '100%', height: '100%', playerVars: { cc_load_policy: 1, rel: 0 } });
+                player = new YT.Player(holder, {
+                    videoId: id,
+                    width: '100%',
+                    height: '100%',
+                    playerVars: { cc_load_policy: 1, rel: 0 },
+                    events: {
+                        onStateChange: (e) => {
+                            if (e.data === YT.PlayerState.ENDED || e.data === YT.PlayerState.PAUSED) {
+                                send();
+                            }
+                        },
+                    },
+                });
                 let maxSeen = 0;
                 isActive = () => player?.getPlayerState?.() === YT.PlayerState.PLAYING;
                 currentPct = () => {
+                    if (player?.getPlayerState?.() === YT.PlayerState.ENDED) return 1;
                     const d = player?.getDuration?.() || 0;
                     if (d > 0) maxSeen = Math.max(maxSeen, (player.getCurrentTime?.() || 0) / d);
                     return maxSeen;
@@ -194,10 +207,22 @@ function setupTracker(root) {
         const carousel = root.querySelector('[data-infographic-carousel]');
         let readSeconds = 0;
         let visible = false;
+        let sentComplete = false;
+        const checkInfographicDone = () => {
+            if (!sentComplete && currentPct() >= 1) {
+                sentComplete = true;
+                send();
+            }
+        };
 
         new IntersectionObserver((entries) => entries.forEach((e) => { visible = e.isIntersecting; }), { threshold: 0.3 }).observe(root.querySelector('[data-player]'));
         isActive = () => visible;
-        setInterval(() => { if (visible && document.visibilityState === 'visible') readSeconds += 1; }, 1000);
+        setInterval(() => {
+            if (visible && document.visibilityState === 'visible') {
+                readSeconds += 1;
+                checkInfographicDone();
+            }
+        }, 1000);
 
         if (carousel) {
             const track = carousel.querySelector('[data-carousel-track]');
@@ -222,6 +247,7 @@ function setupTracker(root) {
                         ? 'h-2.5 w-7 rounded-full bg-primary transition-all'
                         : `h-2.5 w-2.5 rounded-full transition-all ${visited.has(i) ? 'bg-brand/45' : 'bg-ink/20 hover:bg-ink/40'}`;
                 });
+                checkInfographicDone();
             };
 
             const goTo = (idx) => {
@@ -263,7 +289,12 @@ function setupTracker(root) {
         } else {
             const end = root.querySelector('[data-infographic-end]');
             let reachedEnd = false;
-            new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) reachedEnd = true; }), { threshold: 1 }).observe(end);
+            new IntersectionObserver((entries) => entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    reachedEnd = true;
+                    checkInfographicDone();
+                }
+            }), { threshold: 1 }).observe(end);
             currentPct = () => (reachedEnd && readSeconds >= minSeconds ? 1 : Math.min(0.9, readSeconds / minSeconds * 0.9));
         }
     }
@@ -275,6 +306,8 @@ function setupTracker(root) {
             if (el.duration > 0) maxSeen = Math.max(maxSeen, el.currentTime / el.duration);
             return el.ended ? 1 : maxSeen;
         };
+        el.addEventListener('pause', () => send());
+        el.addEventListener('ended', () => send());
     }
 }
 
