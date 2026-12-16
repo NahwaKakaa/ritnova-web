@@ -111,6 +111,7 @@
                     <dt class="muted">TTL</dt><dd>{{ $profile->birth_place }}, {{ $profile->birth_date->translatedFormat('j F Y') }}</dd>
                     <dt class="muted">Usia</dt><dd class="num">{{ $profile->ageOn(now()) }} tahun @if ($profile->ageOn(now()) < \App\Domain\Screening\EligibilityRules::ADULT_AGE)<span class="pill-warn ml-1">Di bawah 18 tahun</span>@endif</dd>
                     <dt class="muted">Jenis kelamin</dt><dd>{{ \App\Models\ParticipantProfile::SEXES[$profile->sex] ?? $profile->sex }}</dd>
+                    <dt class="muted">Prodi</dt><dd>{{ $profile->studyProgramLabel() ?? '—' }}</dd>
                     <dt class="muted">Kelas</dt><dd>{{ $profile->class_group }}</dd>
                     <dt class="muted">Tempat tinggal</dt><dd>{{ $profile->residenceLabel() }}</dd>
                     <dt class="muted">WhatsApp</dt><dd class="num">{{ $profile->whatsapp }}</dd>

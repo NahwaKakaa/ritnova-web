@@ -18,7 +18,7 @@ class ScreeningTest extends TestCase
     {
         return $override + [
             'code_confirmed' => '1', 'reminder_opt_in' => '1', 'reminder_channel' => 'web', 'reminder_time' => '20:00',
-            'birth_place' => 'Makassar', 'birth_date' => now()->subYears(17)->subMonths(2)->toDateString(), 'sex' => 'L', 'class_group' => 'C',
+            'birth_place' => 'Makassar', 'birth_date' => now()->subYears(17)->subMonths(2)->toDateString(), 'sex' => 'L', 'study_program' => 'gizi', 'class_group' => 'C',
             'residence' => 'kost', 'whatsapp' => '085212345678',
         ];
     }
@@ -82,7 +82,7 @@ class ScreeningTest extends TestCase
         $csv = $this->actingAs($admin)->get('/admin/ekspor/screening')->assertOk()->streamedContent();
         $this->assertStringContainsString($user->username.',C,tidak,ya,belum_pasti', $csv);
         $participants = $this->actingAs($admin)->get('/admin/ekspor/participants')->streamedContent();
-        $this->assertStringContainsString('class_group,sex,age_at_enrollment,residence', $participants);
+        $this->assertStringContainsString('class_group,sex,age_at_enrollment,residence,study_program', $participants);
         foreach ([$csv, $participants] as $out) {
             $this->assertStringNotContainsString('085212345678', $out);
             $this->assertStringNotContainsString($this->profile()['birth_date'], $out);

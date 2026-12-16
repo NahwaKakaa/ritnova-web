@@ -72,6 +72,7 @@ class OnboardingController extends Controller
             'birth_place' => ['required', 'string', 'max:100'],
             'birth_date' => ['required', 'date', 'after:1970-01-01', 'before:-10 years'],
             'sex' => ['required', Rule::in(array_keys(ParticipantProfile::SEXES))],
+            'study_program' => ['required', Rule::in(array_keys(ParticipantProfile::STUDY_PROGRAMS))],
             'class_group' => ['required', Rule::in(array_keys(ParticipantProfile::CLASSES))],
             'residence' => ['required', Rule::in(array_keys(ParticipantProfile::RESIDENCES))],
             'residence_other' => ['required_if:residence,lainnya', 'nullable', 'string', 'max:100'],
@@ -82,6 +83,7 @@ class OnboardingController extends Controller
             'birth_date.required' => 'Isi tanggal lahir.',
             'birth_date.*' => 'Periksa kembali tanggal lahir.',
             'sex.required' => 'Pilih jenis kelamin.',
+            'study_program.required' => 'Pilih program studi.',
             'class_group.required' => 'Pilih kelas.',
             'residence.required' => 'Pilih tempat tinggal.',
             'residence_other.required_if' => 'Tuliskan tempat tinggalmu.',
@@ -98,7 +100,7 @@ class OnboardingController extends Controller
             'reminder_time' => $data['reminder_time'],
         ]);
         $user->profile()->updateOrCreate([], [
-            ...collect($data)->only(['birth_place', 'birth_date', 'sex', 'class_group', 'residence', 'whatsapp'])->all(),
+            ...collect($data)->only(['birth_place', 'birth_date', 'sex', 'study_program', 'class_group', 'residence', 'whatsapp'])->all(),
             'residence_other' => $data['residence'] === 'lainnya' ? $data['residence_other'] : null,
         ]);
 

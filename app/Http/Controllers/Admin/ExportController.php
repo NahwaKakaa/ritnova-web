@@ -49,6 +49,7 @@ class ExportController extends Controller
             'sex' => 'L = laki-laki, P = perempuan',
             'age_at_enrollment' => 'Usia (tahun penuh) saat profil dasar diisi',
             'residence' => 'rumah_ortu / kost / apartemen / lainnya',
+            'study_program' => 'kesmas = Kesehatan Masyarakat, gizi = Ilmu Gizi',
         ]],
         'article_reads' => ['Akses artikel pembanding', 'Satu baris per peserta per artikel edukasi standar yang pernah dibuka (kelompok pembanding).', [
             'participant_code' => 'Kode penelitian',
@@ -332,7 +333,7 @@ class ExportController extends Controller
 
                 return [$u->username, $u->study_group, $cohortName, $u->status, $c?->version?->version, $this->ts($c?->agreed_at),
                     $this->ts($c?->withdrawn_at), $this->ts($u->onboarded_at), $this->ts($u->created_at),
-                    $u->profile?->class_group, $u->profile?->sex, $u->profile?->ageOn($u->profile->created_at), $u->profile?->residence];
+                    $u->profile?->class_group, $u->profile?->sex, $u->profile?->ageOn($u->profile->created_at), $u->profile?->residence, $u->profile?->study_program];
             });
     }
 

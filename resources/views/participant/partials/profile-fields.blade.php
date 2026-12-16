@@ -25,6 +25,15 @@
         @error('sex') <p class="mt-1.5 text-sm text-rose-deep">{{ $message }}</p> @enderror
     </fieldset>
     <fieldset>
+        <legend class="label">Program studi (Prodi)</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+            @foreach (\App\Models\ParticipantProfile::STUDY_PROGRAMS as $value => $label)
+                <label class="choice"><input type="radio" name="study_program" value="{{ $value }}" class="h-4 w-4 accent-primary" @checked(old('study_program', $profile?->study_program) === $value) required>{{ $label }}</label>
+            @endforeach
+        </div>
+        @error('study_program') <p class="mt-1.5 text-sm text-rose-deep">{{ $message }}</p> @enderror
+    </fieldset>
+    <fieldset>
         <legend class="label">Kelas</legend>
         <div class="grid grid-cols-3 gap-2">
             @foreach (\App\Models\ParticipantProfile::CLASSES as $value => $label)

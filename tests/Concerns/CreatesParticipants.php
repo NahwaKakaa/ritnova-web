@@ -23,7 +23,7 @@ trait CreatesParticipants
 
         if ($onboarded) {
             $user->profile()->create([
-                'birth_place' => 'Makassar', 'birth_date' => '2007-05-01', 'sex' => 'P', 'class_group' => 'A',
+                'birth_place' => 'Makassar', 'birth_date' => '2007-05-01', 'sex' => 'P', 'study_program' => 'kesmas', 'class_group' => 'A',
                 'residence' => 'kost', 'whatsapp' => '081234567890',
             ]);
             $user->screening()->create([

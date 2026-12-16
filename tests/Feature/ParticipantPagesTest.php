@@ -56,7 +56,7 @@ class ParticipantPagesTest extends TestCase
     }
 
     private const PROFILE = [
-        'birth_place' => 'Makassar', 'birth_date' => '2007-05-01', 'sex' => 'P', 'class_group' => 'B',
+        'birth_place' => 'Makassar', 'birth_date' => '2007-05-01', 'sex' => 'P', 'study_program' => 'kesmas', 'class_group' => 'B',
         'residence' => 'lainnya', 'residence_other' => 'Asrama', 'whatsapp' => '081234567890',
     ];
 
