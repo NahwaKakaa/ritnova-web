@@ -23,7 +23,7 @@
                 <h1 class="mb-3 text-[30px] leading-tight font-bold sm:text-4xl">Terima kasih!</h1>
                 <p class="max-w-md text-white/65">Kamu sudah menyelesaikan seluruh rangkaian pengukuran RITNOVA.</p>
             @elseif ($waitingGroup && $baselineDone)
-                <h1 class="mb-3 text-[30px] leading-tight font-bold sm:text-4xl">Pengukuran awal telah selesai</h1>
+                <h1 class="mb-3 text-[30px] leading-tight font-bold sm:text-4xl">Pemetaan Ritme Awal telah selesai</h1>
                 <p class="max-w-md text-white/65">Terima kasih sudah menyelesaikan tahap persiapan. Status: menunggu program dimulai. Kami akan memberi tahu saat program siap.</p>
             @else
                 <h1 class="mb-3 text-[30px] leading-tight font-bold sm:text-4xl">Semua beres untuk hari ini</h1>
@@ -54,7 +54,7 @@
                 {{-- Tanpa umpan balik SJL: progres catatan fase pengukuran, atau kelengkapan 7 malam terakhir --}}
                 <div class="rounded-[var(--radius-card)] bg-white/5 p-5">
                     @if ($diaryProgress)
-                        <p class="mb-1 text-sm text-white/60">Pencatatan tidur {{ $diaryPhase }}</p>
+                        <p class="mb-1 text-sm text-white/60">Pencatatan tidur {{ config('ritnova.participant_phase_labels')[$diaryPhase] ?? $diaryPhase }}</p>
                         <p class="mb-4 text-lg font-bold num">{{ $diaryProgress['done'] }} dari {{ $diaryProgress['target'] }} malam selesai</p>
                         <div class="grid grid-cols-7 gap-1.5 text-center text-[11px]">
                             @foreach ($diaryProgress['days'] as $day)
@@ -106,9 +106,9 @@
         @endif
         <div @class(["bg-surface p-5", "col-span-2 md:col-span-1" => ! $user->isIntervention()])>
             <dt class="mb-2 text-sm muted">Pengukuran</dt>
-            <dd class="flex gap-1.5">
+            <dd class="flex flex-wrap gap-1.5">
                 @foreach ($phases as $phase => $state)
-                    <span @class(['pill', 'bg-mint text-mint-deep' => $state === 'done', 'bg-lavender text-brand' => in_array($state, ['open', 'no_instrument']), 'bg-ink/5 text-ink/45' => in_array($state, ['scheduled', 'closed'])])>{{ $phase }}@if ($state === 'done')<x-icon name="check" class="h-3 w-3" />@endif</span>
+                    <span @class(['pill', 'bg-mint text-mint-deep' => $state === 'done', 'bg-lavender text-brand' => in_array($state, ['open', 'no_instrument']), 'bg-ink/5 text-ink/45' => in_array($state, ['scheduled', 'closed'])])>{{ config('ritnova.participant_phase_labels')[$phase] ?? $phase }}@if ($state === 'done')<x-icon name="check" class="h-3 w-3" />@endif</span>
                 @endforeach
             </dd>
         </div>
@@ -206,12 +206,12 @@
                     <a href="{{ route('assessments.index') }}" class="btn-ghost btn-sm -mr-3">Buka</a>
                 </div>
                 <ol class="relative space-y-4 border-l-2 border-lavender pl-5">
-                    @foreach (config('ritnova.phase_labels') as $phase => $label)
+                    @foreach (config('ritnova.participant_phase_labels') as $phase => $label)
                         @php($w = $windows->get($phase))
                         @php($state = $phases[$phase])
                         <li class="relative">
                             <span @class(['absolute top-1 -left-[27px] h-3 w-3 rounded-full ring-4 ring-surface', 'bg-mint-deep' => $state === 'done', 'bg-primary' => in_array($state, ['open', 'no_instrument']), 'bg-lavender-deep' => in_array($state, ['scheduled', 'closed'])])></span>
-                            <p class="font-semibold">{{ $phase }} <span class="font-normal muted">{{ $label }}</span></p>
+                            <p class="font-semibold">{{ $label }}</p>
                             <p class="text-sm muted num">{{ $w ? $w->opens_at->translatedFormat('d M').' – '.$w->closes_at?->translatedFormat('d M') : 'Jadwal ditetapkan peneliti' }}</p>
                         </li>
                     @endforeach

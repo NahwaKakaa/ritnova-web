@@ -42,15 +42,17 @@ class DashboardController extends Controller
         $allDone = $phases->get('T2') === 'done' && $status->diaryDone('T2');
 
         // Kuesioner yang sedang terbuka dan belum dikirim.
+        $phaseLabels = config('ritnova.participant_phase_labels');
         $openPhase = $phases->search(fn ($s) => $s === 'open');
         $phaseTask = $openPhase ? match ($openPhase) {
-            'T0' => ['label' => 'Kuesioner awal sudah tersedia', 'hint' => 'Isi sekali saja. Jawabanmu tersimpan otomatis.'],
-            'M2' => ['label' => 'Kuesioner minggu kedua sudah tersedia', 'hint' => 'Silakan isi untuk melanjutkan pengukuran.'],
-            default => ['label' => "Pengukuran {$openPhase} sudah dimulai", 'hint' => 'Isi kuesionernya satu kali dan catat tidur setiap pagi selama tujuh hari.'],
+            'T0' => ['label' => 'Kuesioner Pemetaan Ritme Awal sudah tersedia', 'hint' => 'Isi sekali saja. Jawabanmu tersimpan otomatis.'],
+            'M2' => ['label' => 'Kuesioner Refleksi Pertengahan Program sudah tersedia', 'hint' => 'Silakan isi untuk melanjutkan pengukuran.'],
+            default => ['label' => ($phaseLabels[$openPhase] ?? $openPhase).' sudah dimulai', 'hint' => 'Isi kuesionernya satu kali dan catat tidur setiap pagi selama tujuh hari.'],
         } : null;
 
+        $diaryPhaseLabel = $diaryPhase ? ($phaseLabels[$diaryPhase] ?? $diaryPhase) : null;
         $diaryHint = $diaryProgress
-            ? "Kamu sudah menyelesaikan {$diaryProgress['done']} dari {$diaryProgress['target']} catatan tidur {$diaryPhase}."
+            ? "Kamu sudah menyelesaikan {$diaryProgress['done']} dari {$diaryProgress['target']} catatan tidur {$diaryPhaseLabel}."
             : 'Isi setiap pagi untuk tidur semalam. Kurang dari satu menit.';
 
         // Kelompok pembanding: artikel edukasi standar yang sudah terbit tapi belum ditandai dibaca.

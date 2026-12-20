@@ -43,15 +43,15 @@ class OnboardingController extends Controller
             3 => ['label' => 'Skrining kelayakan', 'done' => $user->screening !== null, 'detail' => $user->screening
                 ? 'Jawaban skrining sudah terkirim.'
                 : 'Delapan pertanyaan singkat untuk memastikan kamu bisa mengikuti prosedur penelitian.'],
-            4 => ['label' => 'Kuesioner awal', 'done' => $t0Phase === 'done', 'detail' => match ($t0Phase) {
-                'done' => 'Semua kuesioner awal sudah dikirim.',
+            4 => ['label' => 'Kuesioner Pemetaan Ritme Awal', 'done' => $t0Phase === 'done', 'detail' => match ($t0Phase) {
+                'done' => 'Semua kuesioner Pemetaan Ritme Awal sudah dikirim.',
                 'no_instrument' => 'Kuesioner sedang disiapkan tim peneliti.',
                 'scheduled' => 'Belum tersedia. Dibuka '.($windows->get('T0')?->opens_at->translatedFormat('d M Y') ?? 'sesuai jadwal').'.',
                 'closed' => 'Jendela pengukuran ditutup.',
                 default => 'Isi setiap kuesioner satu kali.',
             }],
-            5 => ['label' => 'Catatan tidur awal (T0)', 'done' => $status->diaryDone('T0'), 'detail' => $diary
-                ? "Pencatatan tidur T0: {$diary['done']} dari {$diary['target']} malam selesai."
+            5 => ['label' => 'Catatan tidur Pemetaan Ritme Awal', 'done' => $status->diaryDone('T0'), 'detail' => $diary
+                ? "Pencatatan tidur Pemetaan Ritme Awal: {$diary['done']} dari {$diary['target']} malam selesai."
                 : 'Jadwal pencatatan ditetapkan tim peneliti.'],
         ];
 

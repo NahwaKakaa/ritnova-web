@@ -65,7 +65,7 @@
                 @foreach ([
                     ['Pahami', '12 sesi berupa infografis, podcast, dan video, masing-masing sekitar 8 menit.', 'book'],
                     ['Terapkan', 'Catat tidurmu setiap hari, lihat midpoint, lalu susun rencana aksi yang realistis.', 'moon'],
-                    ['Pelajari dampaknya', 'Pengukuran sebelum, di tengah, dan di akhir program (T0, T1, T2).', 'chart'],
+                    ['Pelajari dampaknya', 'Pengukuran berkala mulai dari Pemetaan Ritme Awal hingga Evaluasi Tindak Lanjut.', 'chart'],
                 ] as $i => [$itemTitle, $text, $icon])
                     <li class="relative">
                         <div class="mb-4 flex items-center gap-3">

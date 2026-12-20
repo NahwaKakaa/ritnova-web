@@ -3,7 +3,7 @@
 @section('content')
     <div class="mx-auto max-w-2xl">
         <a href="{{ route('assessments.index') }}" class="btn-ghost btn-sm -ml-3.5"><x-icon name="arrow-left" class="h-4 w-4" />Pengukuran</a>
-        <p class="mt-4 mb-1 font-semibold text-secondary">{{ $phase }} · {{ config('ritnova.phase_labels')[$phase] }}</p>
+        <p class="mt-4 mb-1 font-semibold text-secondary">{{ config('ritnova.participant_phase_labels')[$phase] ?? $phase }}</p>
         <h1 class="page-title mb-2">{{ $instrument->name }}</h1>
         @if ($instrument->description)<p class="mb-8 whitespace-pre-line muted">{{ $instrument->description }}</p>@endif
 

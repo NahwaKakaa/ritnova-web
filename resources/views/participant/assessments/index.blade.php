@@ -23,7 +23,7 @@
                 <section @class(['card sm:p-6', 'ring-2 ring-primary/40' => $p['state'] === 'open'])>
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                            <h2 class="text-xl font-bold">{{ $p['phase'] }} <span class="text-base font-normal muted">{{ $p['label'] }}</span></h2>
+                            <h2 class="text-xl font-bold">{{ $p['label'] }}</h2>
                             <p class="mt-1 flex items-center gap-1.5 text-sm muted num"><x-icon name="calendar" class="h-4 w-4" />
                                 @if ($p['window'])
                                     {{ $p['window']->opens_at->translatedFormat('d M, H.i') }} – {{ $p['window']->closes_at?->translatedFormat('d M, H.i') ?? 'selesai' }} WITA
@@ -33,7 +33,7 @@
                             </p>
                         </div>
                         @if ($p['complete'])
-                            <span class="pill-done"><x-icon name="check" class="h-3.5 w-3.5" />{{ $p['phase'] }} selesai</span>
+                            <span class="pill-done"><x-icon name="check" class="h-3.5 w-3.5" />Selesai</span>
                         @else
                             <span class="{{ $badges[$p['state']][1] }}">{{ $badges[$p['state']][0] }}</span>
                         @endif
@@ -47,7 +47,7 @@
                                     <a href="{{ route('diary.create') }}" class="btn-secondary btn-sm">Catat tidur</a>
                                 @endif
                             </div>
-                            <ol class="mt-3 grid grid-cols-7 gap-1" aria-label="Hari pencatatan {{ $p['phase'] }}">
+                            <ol class="mt-3 grid grid-cols-7 gap-1" aria-label="Hari pencatatan {{ $p['label'] }}">
                                 @foreach ($p['diary']['days'] as $day)
                                     <li @class(['flex h-8 items-center justify-center rounded-lg text-xs font-bold num', 'bg-primary text-white' => $day['filled'], 'bg-lavender/60' => ! $day['filled']]) title="Malam {{ $day['date']->translatedFormat('d M') }}">
                                         @if ($day['filled']) <x-icon name="check" class="h-3.5 w-3.5" /> @else {{ $day['n'] }} @endif

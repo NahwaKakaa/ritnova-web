@@ -64,6 +64,14 @@ return [
         'T2' => 'Minggu ke-8, tindak lanjut',
     ],
 
+    // Label ramah responden untuk antarmuka peserta (kode teknis T0/M2/T1/T2 tetap untuk DB, admin, dan ekspor).
+    'participant_phase_labels' => [
+        'T0' => 'Pemetaan Ritme Awal',
+        'M2' => 'Refleksi Pertengahan Program',
+        'T1' => 'Evaluasi Akhir Program',
+        'T2' => 'Evaluasi Tindak Lanjut',
+    ],
+
     // Fase yang juga memakai catatan tidur harian (sleep diary).
     'diary_phases' => ['T0', 'T1', 'T2'],
 

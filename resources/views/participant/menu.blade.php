@@ -15,7 +15,7 @@
             $intervention ? ['sjl', 'clock', 'SJL Check', 'Kalkulator social jetlag'] : null,
         ]),
         'Penelitian' => [
-            ['assessments.index', 'clipboard', 'Pengukuran', 'T0, T1, dan T2'],
+            ['assessments.index', 'clipboard', 'Pengukuran', 'Pemetaan awal hingga tindak lanjut'],
             ['onboarding', 'check', 'Persiapan awal', 'Langkah sebelum program'],
         ],
         'Akun' => [

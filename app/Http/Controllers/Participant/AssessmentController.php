@@ -28,7 +28,7 @@ class AssessmentController extends Controller
 
         $phases = collect(config('ritnova.phases'))->map(fn (string $phase) => [
             'phase' => $phase,
-            'label' => config('ritnova.phase_labels')[$phase],
+            'label' => config('ritnova.participant_phase_labels')[$phase],
             'window' => $status->windows()->get($phase),
             'state' => $status->phaseStatus($phase),
             // Fase dengan catatan tidur baru dianggap tuntas bila kuesioner terkirim DAN target malam terpenuhi.
@@ -54,7 +54,9 @@ class AssessmentController extends Controller
         );
 
         if ($response->submitted_at) {
-            return redirect()->route('assessments.index')->with('status', "{$instrument->name} ({$phase}) sudah diisi.");
+            $phaseLabel = config('ritnova.participant_phase_labels')[$phase] ?? $phase;
+
+            return redirect()->route('assessments.index')->with('status', "{$instrument->name} ({$phaseLabel}) sudah diisi.");
         }
 
         return view('participant.assessments.show', [
@@ -96,7 +98,9 @@ class AssessmentController extends Controller
             app(\App\Services\AssessmentScorer::class)->apply($response->fresh());
         });
 
-        return redirect()->route('assessments.index')->with('status', "{$instrument->name} ({$phase}) tersimpan. Terima kasih!");
+        $phaseLabel = config('ritnova.participant_phase_labels')[$phase] ?? $phase;
+
+        return redirect()->route('assessments.index')->with('status', "{$instrument->name} ({$phaseLabel}) tersimpan. Terima kasih!");
     }
 
     private function authorizePhase(Request $request, string $phase, Instrument $instrument): void

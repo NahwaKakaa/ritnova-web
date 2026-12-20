@@ -71,7 +71,7 @@
         </div>
 
         <div class="card sm:p-6">
-            <div class="relative flex h-60 items-end gap-4 border-b border-ink/10 pt-6 sm:gap-8" role="img" aria-label="Grafik social jetlag pada T0, T1, dan T2 dalam jam">
+            <div class="relative flex h-60 items-end gap-4 border-b border-ink/10 pt-6 sm:gap-8" role="img" aria-label="Grafik social jetlag pada Pemetaan Ritme Awal, Evaluasi Akhir Program, dan Evaluasi Tindak Lanjut dalam jam">
                 @foreach ([60, 120, 180] as $line)
                     @if ($line <= $max)
                         <span class="pointer-events-none absolute inset-x-0 border-t border-dashed border-ink/10 text-[10px] muted" style="bottom: {{ $line / $max * 85 }}%"><span class="absolute -top-2 -left-1 bg-surface pr-1 num">{{ $line / 60 }}j</span></span>
@@ -92,7 +92,7 @@
             <div class="flex gap-4 pt-3 text-center sm:gap-8">
                 @foreach ($insights as $phase => $item)
                     <div class="flex-1">
-                        <p class="font-bold">{{ $phase }}</p>
+                        <p class="font-bold">{{ config('ritnova.participant_phase_labels')[$phase] ?? $phase }}</p>
                         <p class="text-xs muted num">{{ $item['range'] ?? 'belum dijadwalkan' }}</p>
                         <p class="text-xs muted num">{{ $item['nights'] }} malam lengkap</p>
                     </div>

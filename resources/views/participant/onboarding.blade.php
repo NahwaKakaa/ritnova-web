@@ -74,7 +74,7 @@
                                     @endforeach
                                 </ul>
                             @elseif ($n === 5 && $diary)
-                                <ol class="mt-4 grid grid-cols-7 gap-1.5" aria-label="Hari pencatatan T0">
+                                <ol class="mt-4 grid grid-cols-7 gap-1.5" aria-label="Hari pencatatan Pemetaan Ritme Awal">
                                     @foreach ($diary['days'] as $day)
                                         <li @class(['flex flex-col items-center rounded-[var(--radius-control)] px-1 py-2 text-center text-xs', 'bg-primary text-white' => $day['filled'], 'bg-lavender/60' => ! $day['filled']])
                                             title="Malam {{ $day['date']->translatedFormat('l, d M') }}{{ $day['filled'] ? ' sudah dicatat' : '' }}">
@@ -99,7 +99,7 @@
                     <form method="POST" action="{{ route('onboarding.complete') }}" class="pt-2">
                         @csrf
                         <button type="submit" class="btn-primary w-full py-3.5" @disabled(! $steps[2]['done'] || ! $steps[3]['done'])>Lanjut ke beranda</button>
-                        <p class="mt-2 text-center text-xs muted">Kuesioner awal dan catatan tidur bisa dilanjutkan dari beranda sesuai jadwal.</p>
+                        <p class="mt-2 text-center text-xs muted">Kuesioner Pemetaan Ritme Awal dan catatan tidur bisa dilanjutkan dari beranda sesuai jadwal.</p>
                     </form>
                 </li>
             @endif
@@ -108,17 +108,17 @@
         <aside class="lg:sticky lg:top-24 lg:self-start">
             <h2 class="mb-4 font-bold">Jadwal pengukuran</h2>
             <ol class="space-y-4 border-l-2 border-lavender pl-5">
-                @foreach (config('ritnova.phase_labels') as $phase => $label)
+                @foreach (config('ritnova.participant_phase_labels') as $phase => $label)
                     @php($w = $windows->get($phase))
                     <li class="relative">
                         <span class="absolute top-1 -left-[27px] h-3 w-3 rounded-full bg-primary ring-4 ring-canvas"></span>
-                        <p class="font-semibold">{{ $phase }} <span class="font-normal muted">{{ $label }}</span></p>
+                        <p class="font-semibold">{{ $label }}</p>
                         <p class="text-sm muted num">{{ $w ? $w->opens_at->translatedFormat('d M').' – '.($w->closes_at?->translatedFormat('d M Y') ?? '…') : 'Ditetapkan peneliti' }}</p>
                     </li>
                 @endforeach
             </ol>
             @if ($baselineDone)
-                <div class="mt-6 rounded-[var(--radius-control)] bg-mint/50 p-4 text-sm">Pengukuran awal telah selesai. Terima kasih sudah menyelesaikan tahap persiapan.</div>
+                <div class="mt-6 rounded-[var(--radius-control)] bg-mint/50 p-4 text-sm">Pemetaan Ritme Awal telah selesai. Terima kasih sudah menyelesaikan tahap persiapan.</div>
             @endif
         </aside>
     </div>

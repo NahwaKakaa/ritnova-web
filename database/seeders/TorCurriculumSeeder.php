@@ -315,6 +315,13 @@ class TorCurriculumSeeder extends Seeder
             10 => [
                 'title' => 'Biarkan Data Tidurmu Bercerita',
                 'media_type' => 'infographic',
+                'media_url' => implode("\n", [
+                    '/media/sessions/s10/panel-01.jpg',
+                    '/media/sessions/s10/panel-02.jpg',
+                    '/media/sessions/s10/panel-03.jpg',
+                    '/media/sessions/s10/panel-04.jpg',
+                    '/media/sessions/s10/panel-05.jpg',
+                ]),
                 'media_alt_text' => 'Infografis Sesi 10 Biarkan Data Tidurmu Bercerita: dashboard dummy ilustrasi, lima hal yang perlu dibaca, simulasi SJL 120 ke 60 menit dan durasi 6 ke 7,5 jam, kriteria validitas 3W dan 2F, serta dua observasi dan satu keputusan.',
                 'objective' => 'Menafsirkan grafik secara aman dan memilih strategi penyesuaian berdasarkan data.',
                 'key_message' => 'Data membantu membuat keputusan; bukan nilai diri, diagnosis, atau bukti sebab-akibat.',

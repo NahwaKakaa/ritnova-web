@@ -80,7 +80,7 @@ class ProtocolRevisionTest extends TestCase
         $this->assertFalse($progress['days'][3]['filled']);
         $this->assertNull(ParticipantStatus::for($user)->diaryProgress('M2'));
 
-        $this->actingAs($user)->get('/persiapan')->assertOk()->assertSee('Pencatatan tidur T0: 3 dari 7 malam selesai.');
+        $this->actingAs($user)->get('/persiapan')->assertOk()->assertSee('Pencatatan tidur Pemetaan Ritme Awal: 3 dari 7 malam selesai.');
         $this->actingAs($user)->get('/beranda')->assertOk()->assertSee('3 dari 7');
     }
 
@@ -90,8 +90,17 @@ class ProtocolRevisionTest extends TestCase
         Instrument::create(['code' => 'SSE', 'name' => 'Sleep Self-Efficacy', 'phases' => ['T0', 'M2', 'T1', 'T2']]);
         Carbon::setTestNow($this->cohortStart()->addDays(8)->setTime(9, 0));
 
-        $this->actingAs($user)->get('/beranda')->assertOk()->assertSee('Kuesioner minggu kedua sudah tersedia');
-        $this->actingAs($user)->get('/pengukuran')->assertOk()->assertSee('Minggu kedua program');
+        $this->actingAs($user)->get('/beranda')->assertOk()
+            ->assertSee('Kuesioner Refleksi Pertengahan Program sudah tersedia')
+            ->assertSee('Pemetaan Ritme Awal')
+            ->assertSee('Refleksi Pertengahan Program')
+            ->assertSee('Evaluasi Akhir Program')
+            ->assertSee('Evaluasi Tindak Lanjut');
+        $this->actingAs($user)->get('/pengukuran')->assertOk()
+            ->assertSee('Pemetaan Ritme Awal')
+            ->assertSee('Refleksi Pertengahan Program')
+            ->assertSee('Evaluasi Akhir Program')
+            ->assertSee('Evaluasi Tindak Lanjut');
     }
 
     public function test_waiting_participant_sees_baseline_done_message(): void
@@ -108,7 +117,7 @@ class ProtocolRevisionTest extends TestCase
         AssessmentResponse::create(['user_id' => $user->id, 'instrument_id' => $instrument->id, 'phase' => 'T0',
             'instrument_version' => '1', 'started_at' => now(), 'submitted_at' => now()]);
 
-        $this->actingAs($user)->get('/beranda')->assertOk()->assertSee('Pengukuran awal telah selesai')->assertSee('menunggu program dimulai');
+        $this->actingAs($user)->get('/beranda')->assertOk()->assertSee('Pemetaan Ritme Awal telah selesai')->assertSee('menunggu program dimulai');
     }
 
     public function test_sjl_check_hidden_before_program_starts(): void
